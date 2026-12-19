@@ -1,0 +1,62 @@
+
+{
+  "image": "inbmis",
+  "scale": 2,
+  "flipX": false,
+  "antialiasing": true,
+  "position": [
+    -5,
+    350
+  ],
+  "cameraPosition": [
+    -710,
+    -673
+  ],
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "Inbmis idle",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsetX": 150,
+      "offsetY": 160
+    },
+    {
+      "name": "singUP",
+      "prefix": "Inbmis up",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsetX": 79,
+      "offsetY": 373
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "Inbmis left",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsetX": 297,
+      "offsetY": 394
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "Inbmis down",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsetX": 107,
+      "offsetY": 311
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "Inbmis right",
+      "fps": 24,
+      "loop": false,
+      "indices": [],
+      "offsetX": -114,
+      "offsetY": 124
+    }
+  ]
+}
