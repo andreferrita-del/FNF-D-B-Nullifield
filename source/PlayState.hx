@@ -243,13 +243,13 @@ trace("Saxe: Loaded Stage: " + stageName);
         camFollowPos.copyFrom(camFollow);
 
         createReceptors();
-        createGroups();
-        
-        eventLoader = new EventLoader(this);
-        eventLoader.load(SONG.song);
-        
-        generateSong();
-        createHUD();
+createGroups();
+
+generateSong();
+createHUD();
+
+eventLoader = new EventLoader(this);
+eventLoader.load(SONG.song);
         
         sxc = new SXCManager();
         
