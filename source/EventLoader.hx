@@ -4,7 +4,7 @@ package;
 import flixel.FlxG;
 import flixel.FlxSprite;
 import flixel.text.FlxText;
-import flixel.text.FlxTextAlign;
+import EventParser.SaxeEvent;
 import flixel.util.FlxColor;
 import flixel.util.FlxTimer;
 import flixel.tweens.FlxTween;
@@ -659,10 +659,10 @@ class EventLoader
         );
 
         text.setFormat(
-            null,
-            40,
-            FlxColor.fromRGB(174, 174, 174),
-            FlxTextAlign.CENTER
+    null,
+    40,
+    FlxColor.fromRGB(174, 174, 174),
+    "center"
         );
 
         text.scrollFactor.set(0, 0);
