@@ -1,12 +1,12 @@
 
 <?xml version="1.0" encoding="utf-8"?>
 <project>
-    <app title="Saxe Engine" file="SaxeEngine"
-         package="com.saxengine.game"
+    <app title="Bambi' Nullifield" file="Nullifield"
+         package="com.dave.nullifield"
          path="export"
          version="0.0.5" company="Saxe Engine" />
 
-    <meta title="Saxe Engine"
+    <meta title="Bambi' Nullifield"
           description="HaxeFlixel rhythm game engine" />
 
     <window width="1280" height="720"
