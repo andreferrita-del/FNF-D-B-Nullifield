@@ -1,19 +1,19 @@
+package states;
 
-package;
-
+import PlayState;
 import flixel.FlxG;
-import flixel.FlxCamera;
-import flixel.util.FlxColor;
+import flixel.FlxSprite;
 import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
+import flixel.util.FlxColor;
 
 class EventLoader
 {
+    public var playState:PlayState;
+
     public var events:Array<SaxeEvent> = [];
     public var eventIndex:Int = 0;
     public var active:Bool = false;
-
-    public var playState:PlayState;
 
     public function new(playState:PlayState)
     {
@@ -23,6 +23,7 @@ class EventLoader
     public function load(songName:String):Void
     {
         events = EventParser.load(songName);
+
         eventIndex = 0;
         active = true;
 
@@ -31,7 +32,7 @@ class EventLoader
 
     public function update(songPosition:Float):Void
     {
-        if (!active || events == null)
+        if (!active || playState == null || events == null)
             return;
 
         while (eventIndex < events.length)
@@ -54,7 +55,7 @@ class EventLoader
         }
     }
 
-    private function executeEvent(
+    function executeEvent(
         name:String,
         value1:String,
         value2:String
@@ -91,77 +92,38 @@ class EventLoader
         }
     }
 
-    private function setCamZoom(value:String):Void
+    // Event implementations will use playState directly.
+
+    function setCamZoom(value:String):Void
     {
-        var zoom = Std.parseFloat(value);
-
-        if (Math.isNaN(zoom))
-            return;
-
-        // Camera zoom implementation goes here.
     }
 
-    private function changeCharacter(
-        value1:String,
-        value2:String
-    ):Void
+    function changeCharacter(value1:String, value2:String):Void
     {
-        var characterType = Std.parseInt(value1);
-        var characterName = value2;
-
-        // Character replacement implementation goes here.
     }
 
-    private function flashCamera(value:String):Void
+    function flashCamera(value:String):Void
     {
-        var duration = Std.parseFloat(value);
-
-        if (Math.isNaN(duration))
-            duration = 0.5;
-
-        // Camera flash implementation goes here.
     }
 
-    private function toggleTrail(
-        value1:String,
-        value2:String
-    ):Void
+    function toggleTrail(value1:String, value2:String):Void
     {
-        var enabled = value1 == "1";
-
-        // Character trail implementation goes here.
     }
 
-    private function cinematics(
-        value1:String,
-        value2:String
-    ):Void
+    function cinematics(value1:String, value2:String):Void
     {
-        // Cinematics implementation goes here.
     }
 
-    private function cinematics2(
-        value1:String,
-        value2:String
-    ):Void
+    function cinematics2(value1:String, value2:String):Void
     {
-        // Second cinematics implementation goes here.
     }
 
-    private function goodbyeHud(
-        value1:String,
-        value2:String
-    ):Void
+    function goodbyeHud(value1:String, value2:String):Void
     {
-        // HUD implementation goes here.
     }
 
-    private function fadeScreen(
-        value1:String,
-        value2:String
-    ):Void
+    function fadeScreen(value1:String, value2:String):Void
     {
-        // Screen fade implementation goes here.
     }
 
     public function destroy():Void
