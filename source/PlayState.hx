@@ -39,6 +39,8 @@ class PlayState extends FlxState
     public var unspawnIndex:Int = 0;
     
     private var chartNoteIndex:Int = 0;
+
+    public var eventLoader:EventLoader;
     
     private var activeSustains:Array<{
     var head:Note;
@@ -242,6 +244,10 @@ trace("Saxe: Loaded Stage: " + stageName);
 
         createReceptors();
         createGroups();
+        
+        eventLoader = new EventLoader(this);
+        eventLoader.load(SONG.song);
+        
         generateSong();
         createHUD();
         
@@ -1024,7 +1030,7 @@ function generateSong():Void
 
     unspawnNotes = [];
     activeSustains = [];
-
+    
     if (SONG.notes == null)
         return;
 
@@ -1735,6 +1741,9 @@ function updateCharactersBeat():Void
     updateBotplayNotes();
     checkGameOver();
     checkSongEnd();
+
+    if (eventLoader != null && startedCountdown && !endingSong)
+    eventLoader.update(Conductor.songPosition);
 }
 
     function updateSXCStep():Void
@@ -1808,6 +1817,11 @@ if (countdownSprite != null)
 
     countdownSprite.destroy();
     countdownSprite = null;
+}
+       if (eventLoader != null)
+{
+    eventLoader.destroy();
+    eventLoader = null;
 }
 
     super.destroy();
