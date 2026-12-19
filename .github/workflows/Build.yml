@@ -59,6 +59,7 @@ jobs:
 
       - name: Install Libraries
         run: |
+          haxelib run lime clean
           haxelib install lime --quiet
           haxelib install openfl --quiet
           haxelib install flixel --quiet
@@ -126,6 +127,7 @@ jobs:
       - name: Install Libraries
         shell: powershell
         run: |
+          haxelib run lime clean
           haxelib install lime --quiet
           haxelib install openfl --quiet
           haxelib install flixel --quiet
