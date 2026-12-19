@@ -1,0 +1,70 @@
+
+{
+  "name": "insane",
+  "cameraZoom": 0.4,
+  "background": "",
+  "objects": [
+    {
+      "name": "insanebg",
+      "image": "insanebg",
+      "x": -950,
+      "y": -550,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 4.3,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "values": {
+            "uSpeed": 5,
+            "uFrequency": 300,
+            "uWaveAmplitude": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "bgshit",
+      "image": "bgshit",
+      "x": -1350,
+      "y": -550,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 4.3,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "values": {
+            "uSpeed": 1,
+            "uFrequency": 20,
+            "uWaveAmplitude": 0.1
+          }
+        }
+      ]
+    },
+    {
+      "name": "pillar",
+      "image": "pillar",
+      "x": 870,
+      "y": 130,
+      "scrollX": 1,
+      "scrollY": 1,
+      "scale": 4.3,
+      "antialiasing": true
+    }
+  ],
+  "boyfriend": {
+    "x": 1120,
+    "y": -450
+  },
+  "girlfriend": {
+    "x": 265,
+    "y": 90000
+  },
+  "opponent": {
+    "x": -320,
+    "y": -535
+  }
+}
