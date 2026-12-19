@@ -1,16 +1,16 @@
 
 <?xml version="1.0" encoding="utf-8"?>
 <project>
-    <app title="Bambi' Nullifield" file="Nullifield"
+    <app title="Bambi' Nullified" file="Nullified"
          package="com.dave.nullifield"
          path="export"
          version="0.0.5" company="Saxe Engine" />
 
-    <meta title="Bambi' Nullifield"
+    <meta title="Bambi' Nullified"
           description="HaxeFlixel rhythm game engine" />
 
     <window width="1280" height="720"
-            fps="60" background="#101018"
+            fps="120" background="#101018"
             hardware="true" vsync="true"
             orientation="landscape" />
 
@@ -31,10 +31,6 @@
 
     <!-- Game data -->
     <assets path="assets/data" />
-
-    <!-- Scripts -->
-    <assets path="assets/data/scripts"
-            library="Script_assets" />
 
     <haxelib name="flixel" />
 
