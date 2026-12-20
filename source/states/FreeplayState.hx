@@ -4,6 +4,7 @@ package states;
 using StringTools;
 
 import flixel.FlxG;
+import openfl.utils.Assets;
 import flixel.FlxState;
 import flixel.FlxSprite;
 import flixel.tweens.FlxTween;
