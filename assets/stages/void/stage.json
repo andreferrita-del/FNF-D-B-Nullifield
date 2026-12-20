@@ -1,18 +1,9 @@
 {
   "name": "void",
   "cameraZoom": 0.45,
-  "boyfriend": {
-    "x": 870,
-    "y": 450
-  },
-  "girlfriend": {
-    "x": 40000,
-    "y": 13000
-  },
-  "opponent": {
-    "x": 100,
-    "y": 100
-  },
+  "boyfriend": {"x": 870, "y": 450},
+  "girlfriend": {"x": 40000, "y": 13000},
+  "opponent": {"x": 100, "y": 100},
   "objects": [
     {
       "name": "bg",
@@ -27,7 +18,8 @@
         {
           "name": "GlitchShader",
           "uSpeed": 6,
-          "uFrequency": 228
+          "uFrequency": 228,
+          "uWaveAmplitude": 0.1
         }
       ]
     }
