@@ -1507,16 +1507,10 @@ function spawnNotes():Void
         if (!note.isSustainNote)
    {
     if (SONG.song.toLowerCase() == "tutorial")
-    {
-        playCharacterSing(gf, note.noteData);
-        moveCameraToCharacter(gf);
-        
-    }
-    else
-    {
-        playCharacterSing(dad, note.noteData);
-        moveCameraToCharacter(dad);
-    }
+    moveCameraToCharacter(gf);
+else
+    moveCameraToCharacter(dad);
+
 }
 
         if (!note.isSustainNote)
