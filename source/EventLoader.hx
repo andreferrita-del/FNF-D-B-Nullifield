@@ -177,39 +177,37 @@ class EventLoader
     // --------------------------------------------------
 
     private function setCamZoom(
-        value1:String,
-        value2:String
-    ):Void
+    value1:String,
+    value2:String
+):Void
+{
+    var zoom:Float = parseFloat(value1, -1);
+
+    if (zoom <= 0)
+        return;
+
+    var duration:Float = parseFloat(value2, 0);
+
+    if (duration <= 0)
     {
-        var zoom = parseFloat(value1, -1);
-
-        if (zoom <= 0)
-            return;
-
-        var duration = parseFloat(value2, 0);
-
-        if (duration <= 0)
-        {
-            PlayState.defaultCamZoom = zoom;
-            PlayState.camGame.zoom = zoom;
-            return;
-        }
-
-        cancelTween(PlayState.camGame);
-
-        FlxTween.tween(
-            PlayState.camGame,
-            {zoom: zoom},
-            duration,
-            {
-                ease: FlxEase.sineInOut,
-                onComplete: function(_)
-                {
-                    PlayState.defaultCamZoom = PlayState.camGame.zoom;
-                }
-            }
-        );
+        PlayState.defaultCamZoom = zoom;
+        PlayState.camGame.zoom = zoom;
+        return;
     }
+
+    cancelTween(PlayState.camGame);
+
+    PlayState.defaultCamZoom = zoom;
+
+    FlxTween.tween(
+        PlayState.camGame,
+        {zoom: zoom},
+        duration,
+        {
+            ease: FlxEase.sineInOut
+        }
+    );
+}
 
     // --------------------------------------------------
     // CHANGE CHARACTER
