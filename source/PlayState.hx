@@ -470,25 +470,19 @@ function finishCountdown():Void
     camHUD.zoom += hudBeatZoom;
 }
     function updateCameraBeat(elapsed:Float):Void
+{function cameraBeat():Void
 {
-    if (!cameraBeatEnabled)
+    if (
+        !cameraBeatEnabled ||
+        camGame == null ||
+        camHUD == null
+    )
         return;
 
-    var lerpAmount:Float = 1 - Math.exp(-3.5 * elapsed);
-
-    camGame.zoom = FlxMath.lerp(
-        camGame.zoom,
-        defaultCamZoom,
-        lerpAmount
-    );
-
-    camHUD.zoom = FlxMath.lerp(
-        camHUD.zoom,
-        defaultHudZoom,
-        lerpAmount
-    );
+    camGame.zoom += cameraBeatZoom;
+    camHUD.zoom += hudBeatZoom;
 }
-
+ 
     function createHealthBar():Void
 {
     var barWidth:Int = Std.int(FlxG.width * 0.6);
@@ -1534,17 +1528,23 @@ else
 
     function updateBoyfriendDance(elapsed:Float):Void
 {
-    if (boyfriend == null || boyfriend.animation.curAnim == null)
+    if (
+        boyfriend == null ||
+        boyfriend.animation.curAnim == null
+    )
         return;
 
-    if (StringTools.startsWith(boyfriend.animation.curAnim.name, "sing"))
+    if (
+        StringTools.startsWith(
+            boyfriend.animation.curAnim.name,
+            "sing"
+        )
+    )
     {
-        boyfriend.holdTimer += elapsed;
-
-        if (boyfriend.holdTimer >= 1.0)
+        if (boyfriend.holdTimer >= boyfriend.singDuration)
         {
-            boyfriend.dance();
             boyfriend.holdTimer = 0;
+            boyfriend.dance();
         }
     }
 }
