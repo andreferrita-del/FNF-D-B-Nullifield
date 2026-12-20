@@ -1,0 +1,43 @@
+{
+  "name": "omission2",
+  "cameraZoom": 0.5,
+  "background": "omissioned",
+
+  "boyfriend": {
+    "x": 920,
+    "y": -550
+  },
+
+  "girlfriend": {
+    "x": 265,
+    "y": -9000000000
+  },
+
+  "opponent": {
+    "x": -320,
+    "y": -535
+  },
+
+  "objects": [
+    {
+      "name": "omissioned",
+      "image": "omissioned",
+      "x": -950,
+      "y": -550,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 1.5,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "values": {
+            "uSpeed": 20,
+            "uFrequency": 200,
+            "uWaveAmplitude": 0.1
+          }
+        }
+      ]
+    }
+  ]
+}
