@@ -959,7 +959,11 @@ function createReceptors():Void
 
 public function moveCameraToCharacter(character:Character):Void
 {
-    if (!cameraEnabled || character == null)
+    if (
+        !cameraEnabled ||
+        character == null ||
+        camFollow == null
+    )
         return;
 
     var midpoint = character.getMidpoint();
@@ -967,7 +971,6 @@ public function moveCameraToCharacter(character:Character):Void
     var offsetX:Float = character.cameraPosition.x;
     var offsetY:Float = character.cameraPosition.y;
 
-    // O deslocamento horizontal é invertido para o jogador.
     if (character.isPlayer)
         offsetX = -offsetX;
 
@@ -981,7 +984,12 @@ public function moveCameraToCharacter(character:Character):Void
 
 public function updateCameraFollow(elapsed:Float):Void
 {
-    if (!cameraEnabled || camFollow == null || camFollowPos == null)
+    if (
+        !cameraEnabled ||
+        camFollow == null ||
+        camFollowPos == null ||
+        camGame == null
+    )
         return;
 
     var lerpAmount:Float = 1 - Math.exp(-cameraLerp * elapsed);
@@ -998,9 +1006,14 @@ public function updateCameraFollow(elapsed:Float):Void
         lerpAmount
     );
 
+    var zoom:Float = camGame.zoom;
+
+    if (zoom <= 0)
+        zoom = 1;
+
     camGame.scroll.set(
-        camFollowPos.x - camGame.width / (2 * camGame.zoom),
-        camFollowPos.y - camGame.height / (2 * camGame.zoom)
+        camFollowPos.x - camGame.width / (2 * zoom),
+        camFollowPos.y - camGame.height / (2 * zoom)
     );
 }
 
