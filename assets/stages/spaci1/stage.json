@@ -1,0 +1,39 @@
+{
+    "name": "spaci1",
+    "cameraZoom": 0.4,
+    "background": "astraybg",
+    "boyfriend": {
+        "x": 770,
+        "y": 100
+    },
+    "girlfriend": {
+        "x": 400,
+        "y": 130
+    },
+    "opponent": {
+        "x": -200,
+        "y": 100
+    },
+    "objects": [
+        {
+            "name": "background",
+            "image": "astraybg",
+            "x": -1450,
+            "y": -700,
+            "scrollX": 0,
+            "scrollY": 0,
+            "scale": 10.8,
+            "antialiasing": true,
+            "shaders": [
+                {
+                    "name": "GlitchShader",
+                    "values": {
+                        "uSpeed": 1,
+                        "uFrequency": 4,
+                        "uWaveAmplitude": 0.1
+                    }
+                }
+            ]
+        }
+    ]
+}
