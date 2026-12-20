@@ -1,18 +1,9 @@
 {
   "name": "macrosm",
   "cameraZoom": 0.3,
-  "boyfriend": {
-    "x": 920,
-    "y": -350
-  },
-  "girlfriend": {
-    "x": 265,
-    "y": -90000
-  },
-  "opponent": {
-    "x": -320,
-    "y": -335
-  },
+  "boyfriend": {"x": 920, "y": -350},
+  "girlfriend": {"x": 265, "y": -90000},
+  "opponent": {"x": -320, "y": -335},
   "objects": [
     {
       "name": "macrosm_bg",
@@ -27,7 +18,8 @@
         {
           "name": "GlitchShader",
           "uSpeed": 5,
-          "uFrequency": 50
+          "uFrequency": 50,
+          "uWaveAmplitude": 0.1
         }
       ]
     }
