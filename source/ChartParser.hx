@@ -245,28 +245,6 @@ class ChartParser
         return Math.isFinite(result) ? result : fallback;
     }
 
-    private static function readEvents(reader:SaxeJSONReader):Array<Dynamic>
-{
-    var rawEvents:Dynamic = reader.readValue();
-
-    if (rawEvents == null)
-        return [];
-
-    if (!Std.isOfType(rawEvents, Array))
-        throw "Saxe Chart: events must be an array.";
-
-    var parsed:Array<SaxeEvent> = EventParser.parse({
-        events: rawEvents
-    });
-
-    var result:Array<Dynamic> = [];
-
-    for (event in parsed)
-        result.push(event);
-
-    return result;
-}
-
     static function getInt(
         data:Dynamic,
         key:String,
@@ -312,6 +290,35 @@ class ChartParser
             return fallback;
 
         return Std.isOfType(value, Bool) ? cast value : fallback;
+    }
+
+    private static function readEvents(
+        reader:SaxeJSONReader
+    ):Array<Dynamic>
+    {
+        var rawEvents:Dynamic = reader.readValue();
+
+        if (rawEvents == null)
+            return [];
+
+        if (!Std.isOfType(rawEvents, Array))
+            throw "Saxe Chart: events must be an array.";
+
+        var parsed:Array<SaxeEvent> = EventParser.parse({
+            events: rawEvents
+        });
+
+        var result:Array<Dynamic> = [];
+
+        for (event in parsed)
+        {
+            result.push({
+                time: event.time,
+                events: event.events
+            });
+        }
+
+        return result;
     }
 
     static function sortNotesIfNeeded(notes:Array<SaxeNote>):Void
