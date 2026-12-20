@@ -1,0 +1,50 @@
+{
+    "image": "inexcuseable_Dan",
+    "scale": 0.9,
+    "flipX": false,
+    "antialiasing": true,
+    "position": [-5, 350],
+    "cameraPosition": [-60, 77],
+    "animations": [
+        {
+            "name": "idle",
+            "prefix": "DanAnger_Idle",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -50,
+            "offsetY": 60
+        },
+        {
+            "name": "singUP",
+            "prefix": "DanAnger_Up",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -59,
+            "offsetY": 197
+        },
+        {
+            "name": "singLEFT",
+            "prefix": "DanAnger_Left",
+            "fps": 24,
+            "loop": false,
+            "offsetX": 161,
+            "offsetY": 93
+        },
+        {
+            "name": "singRIGHT",
+            "prefix": "DanAnger_Right",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -83,
+            "offsetY": 80
+        },
+        {
+            "name": "singDOWN",
+            "prefix": "DanAnger_Down",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -45,
+            "offsetY": 42
+        }
+    ]
+}
