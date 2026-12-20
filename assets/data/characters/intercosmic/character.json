@@ -1,0 +1,51 @@
+{
+    "image": "pngintercosmic",
+    "scale": 1,
+    "flipX": false,
+    "antialiasing": true,
+    "position": [-5, 350],
+    "cameraPosition": [-220, -263],
+    "singDuration": 6.1,
+    "animations": [
+        {
+            "name": "pngup",
+            "prefix": "singUP",
+            "fps": 24,
+            "loop": false,
+            "offsets": [-47, 491],
+            "indices": []
+        },
+        {
+            "name": "pngleft",
+            "prefix": "singLEFT",
+            "fps": 24,
+            "loop": false,
+            "offsets": [460, 134],
+            "indices": []
+        },
+        {
+            "name": "pngright",
+            "prefix": "singRIGHT",
+            "fps": 24,
+            "loop": false,
+            "offsets": [-49, 133],
+            "indices": []
+        },
+        {
+            "name": "pngdown",
+            "prefix": "singDOWN",
+            "fps": 24,
+            "loop": false,
+            "offsets": [-43, 126],
+            "indices": []
+        },
+        {
+            "name": "pngidle",
+            "prefix": "idle",
+            "fps": 24,
+            "loop": false,
+            "offsets": [70, 120],
+            "indices": []
+        }
+    ]
+}
