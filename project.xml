@@ -25,6 +25,9 @@
     <assets path="assets/stages"
             library="Stage_assets" />
 
+    <assets path="assets/data/weeks"
+            library="weeks" />
+
     <!-- Songs -->
     <assets path="assets/data/songs"
             library="Song" />
