@@ -1,0 +1,59 @@
+{
+	"image": "presingularity",
+	"scale": 0.6,
+	"flipX": false,
+	"antialiasing": true,
+	"position": [-5, 350],
+	"cameraPosition": [-300, 27],
+	"singDuration": 6.1,
+	"animations": [
+		{
+			"name": "singUP",
+			"prefix": "up",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [200, 250]
+		},
+		{
+			"name": "singLEFT",
+			"prefix": "left",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [274, 182]
+		},
+		{
+			"name": "singRIGHT",
+			"prefix": "right",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [197, 176]
+		},
+		{
+			"name": "singDOWN",
+			"prefix": "down",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [232, 159]
+		},
+		{
+			"name": "idle",
+			"prefix": "idle",
+			"fps": 24,
+			"loop": true,
+			"indices": [],
+			"offsets": [270, 200]
+		},
+		{
+			"name": "sex",
+			"prefix": "armexplode",
+			"fps": 24,
+			"loop": false,
+			"indices": [],
+			"offsets": [343, 226]
+		}
+	]
+}
