@@ -6,6 +6,9 @@ import Song.SwagSong;
 import Song.SaxeNote;
 import Song.SaxeBPMChange;
 
+import EventParser.SaxeEvent;
+import EventParser.SaxeEventData;
+
 class SaxeJSONReader
 {
     public var source:String;
@@ -17,6 +20,37 @@ class SaxeJSONReader
         this.source = source;
         this.length = source.length;
     }
+
+    static function readEvents(reader:SaxeJSONReader):Array<Dynamic>
+{
+    var rawEvents:Dynamic = reader.readValue();
+
+    if (rawEvents == null)
+        return [];
+
+    var parsed:Array<SaxeEvent> = EventParser.parse({
+        events: rawEvents
+    });
+
+    var result:Array<Dynamic> = [];
+
+    for (event in parsed)
+    {
+        result.push({
+            time: event.time,
+            events: [
+                for (data in event.events)
+                {
+                    name: data.name,
+                    value1: data.value1,
+                    value2: data.value2
+                }
+            ]
+        });
+    }
+
+    return result;
+}
 
     public function skipWhitespace():Void
     {
@@ -500,15 +534,7 @@ class ChartParser
                         bpmChanges = readBPMChanges(reader, bpm);
 
                     case "events":
-                        var rawEvents:Dynamic = reader.readValue();
-
-                        if (rawEvents != null)
-                        {
-                            if (!Std.isOfType(rawEvents, Array))
-                                throw "Saxe Chart: events must be an array.";
-
-                            events = cast rawEvents;
-                        }
+                        events = readEvents(reader);
 
                     case "bpm":
                         bpm = getFloat(
