@@ -80,6 +80,30 @@ class FreeplayState extends FlxState
             showEmptyMessage();
     }
 
+    // 
+    private function parseSongColor(value:Dynamic):Int
+    {
+        if (value == null)
+            return FlxColor.WHITE;
+
+        var colorString:String = StringTools.trim(Std.string(value));
+
+        if (colorString == "")
+            return FlxColor.WHITE;
+
+        if (colorString.startsWith("#"))
+            colorString = colorString.substr(1);
+        else if (colorString.startsWith("0x"))
+            colorString = colorString.substr(2);
+
+        var rgb:Null<Int> = Std.parseInt("0x" + colorString);
+
+        if (rgb == null)
+            return FlxColor.WHITE;
+
+        return 0xFF000000 | (rgb & 0xFFFFFF);
+    }
+
     private function createBackground():Void
     {
         background = new FlxSprite();
@@ -121,9 +145,6 @@ class FreeplayState extends FlxState
             backgroundTween.cancel();
             backgroundTween = null;
         }
-
-        // 
-        targetColor = targetColor | 0xFF000000;
 
         backgroundTween = FlxTween.color(
             background,
@@ -177,7 +198,7 @@ class FreeplayState extends FlxState
                     character,
                     weekIndex,
                     week.weekName,
-                    song.color
+                    parseSongColor(song.color)
                 ));
 
                 trace("Freeplay: Song loaded: " + song.name);
