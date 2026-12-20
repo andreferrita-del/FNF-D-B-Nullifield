@@ -387,7 +387,7 @@ class EventLoader
 
             FlxTween.tween(
                 receptor,
-                {y: targetY+150},
+                {y: targetY+250},
                 0.5,
                 {
                     ease: FlxEase.sineInOut
