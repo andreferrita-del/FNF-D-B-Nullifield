@@ -8,40 +8,40 @@
     "singDuration": 6.1,
     "animations": [
         {
-            "anim": "idle",
-            "name": "LacundaDan idle",
+            "name": "idle",
+            "prefix": "LacundaDan idle",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [320, 680]
         },
         {
-            "anim": "singUP",
-            "name": "LacundaDan up",
+            "name": "singUP",
+            "prefix": "LacundaDan up",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [299, 756]
         },
         {
-            "anim": "singLEFT",
-            "name": "LacundaDan left",
+            "name": "singLEFT",
+            "prefix": "LacundaDan left",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [507, 594]
         },
         {
-            "anim": "singRIGHT",
-            "name": "LacundaDan right",
+            "name": "singRIGHT",
+            "prefix": "LacundaDan right",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [46, 592]
         },
         {
-            "anim": "singDOWN",
-            "name": "LacundaDan down",
+            "name": "singDOWN",
+            "prefix": "LacundaDan down",
             "fps": 24,
             "loop": false,
             "indices": [],
