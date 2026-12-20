@@ -1,9 +1,8 @@
-
 {
-  "id": "weekainmbis",
-  "name": "PINBALLS",
-  "storyName": "crazed confliction",
-  "weekBackground": "inbmis",
+  "id": "all",
+  "name": "All weeks",
+  "storyName": "all",
+  "weekBackground": "all",
   "unlockAfter": null,
   "songs": [
     {
@@ -15,6 +14,26 @@
       "name": "unstable",
       "character": "uinmbis",
       "color": "#141414"
+    },
+    {
+      "name": "omission",
+      "character": "dan",
+      "color": "#000000"
+    },
+    {
+      "name": "inexcusable",
+      "character": "angrydan",
+      "color": "#000000"
+    },
+    {
+      "name": "lacuna",
+      "character": "lacunda",
+      "color": "#788C8C"
+    },
+    {
+      "name": "oblivion",
+      "character": "oblivdan",
+      "color": "#FFFFFF"
     }
   ],
   "difficulties": [
@@ -22,8 +41,8 @@
   ],
   "defaultDifficulty": "Normal",
   "characters": {
-    "player": "bf_contrast",
-    "opponent": "inmbis",
+    "player": "bf",
+    "opponent": "dan",
     "girlfriend": "gf"
   },
   "storyMode": true,
