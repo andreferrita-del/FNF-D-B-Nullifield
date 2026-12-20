@@ -8,32 +8,32 @@
     "singDuration": 6.1,
     "animations": [
         {
-            "name": "pngup",
-            "prefix": "singUP",
+            "name": "singUP",
+            "prefix": "pngup",
             "fps": 24,
             "loop": false,
             "offsets": [-47, 491],
             "indices": []
         },
         {
-            "name": "pngleft",
-            "prefix": "singLEFT",
+            "name": "singLEFT",
+            "prefix": "pngleft",
             "fps": 24,
             "loop": false,
             "offsets": [460, 134],
             "indices": []
         },
         {
-            "name": "pngright",
-            "prefix": "singRIGHT",
+            "name": "singRIGHT",
+            "prefix": "pngright",
             "fps": 24,
             "loop": false,
             "offsets": [-49, 133],
             "indices": []
         },
         {
-            "name": "pngdown",
-            "prefix": "singDOWN",
+            "name": "singDOWN",
+            "prefix": "pngdown",
             "fps": 24,
             "loop": false,
             "offsets": [-43, 126],
