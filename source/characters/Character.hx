@@ -11,6 +11,7 @@ typedef CharacterAnimation =
 {
     var name:String;
     var prefix:String;
+    @:optional var singDuration:Float;
     @:optional var fps:Int;
     @:optional var loop:Bool;
     @:optional var indices:Array<Int>;
@@ -175,6 +176,9 @@ class Character extends FlxSprite
             updateHitbox();
 
             dance();
+
+            if (config.singDuration != null)
+                singDuration = config.singDuration;
 
             trace("Saxe Character: Successfully loaded: " + character);
         }
