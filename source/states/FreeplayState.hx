@@ -31,9 +31,6 @@ class FreeplayState extends FlxState
     private var background:FlxSprite;
     private var backgroundTween:FlxTween;
 
-    private var cameraTween:FlxTween;
-    private var cameraTargetY:Float = 0;
-
     private var titleText:FlxText;
     private var infoText:FlxText;
     private var difficultyText:FlxText;
@@ -46,6 +43,11 @@ class FreeplayState extends FlxState
     private var botplayEnabled:Bool = false;
 
     private var difficulties:Array<String> = ["Normal"];
+
+    private var songTweens:Array<FlxTween> = [];
+
+    private var songSpacing:Float = 55;
+    private var selectedY:Float = 350;
 
     #if mobile
     private var mobilePad:FlxVirtualPad;
@@ -134,42 +136,6 @@ class FreeplayState extends FlxState
         );
     }
 
-    private function updateCameraPosition():Void
-    {
-        if (songGroup == null || songs.length == 0)
-            return;
-
-        var selectedText:FlxText = songGroup.members[curSelected];
-
-        if (selectedText == null)
-            return;
-
-        cameraTargetY = selectedText.y
-            - (FlxG.height * 0.5)
-            + (selectedText.height * 0.5);
-
-        cameraTargetY = Math.max(0, cameraTargetY);
-
-        if (cameraTween != null)
-        {
-            cameraTween.cancel();
-            cameraTween = null;
-        }
-
-        cameraTween = FlxTween.tween(
-            FlxG.camera.scroll,
-            {y: cameraTargetY},
-            0.45,
-            {
-                ease: FlxEase.quadOut,
-                onComplete: function(tween:FlxTween)
-                {
-                    cameraTween = null;
-                }
-            }
-        );
-    }
-
     private function loadWeeks():Void
     {
         weeks = SaxeWeek.loadAll();
@@ -248,7 +214,7 @@ class FreeplayState extends FlxState
         {
             var songText = new FlxText(
                 80,
-                125 + (i * 55),
+                selectedY + (i * songSpacing),
                 650,
                 songs[i].songName,
                 30
@@ -397,6 +363,40 @@ class FreeplayState extends FlxState
         add(emptyText);
     }
 
+    private function updateSongPositions():Void
+    {
+        if (songGroup == null)
+            return;
+
+        for (tween in songTweens)
+        {
+            if (tween != null)
+                tween.cancel();
+        }
+
+        songTweens = [];
+
+        for (item in songGroup.members)
+        {
+            if (item == null)
+                continue;
+
+            var targetY:Float =
+                selectedY + ((item.ID - curSelected) * songSpacing);
+
+            var tween = FlxTween.tween(
+                item,
+                {y: targetY},
+                0.35,
+                {
+                    ease: FlxEase.quadOut
+                }
+            );
+
+            songTweens.push(tween);
+        }
+    }
+
     private function changeSelection(
         change:Int = 0,
         updateDifficulty:Bool = true
@@ -444,7 +444,7 @@ class FreeplayState extends FlxState
         }
 
         updateDifficultyText();
-        updateCameraPosition();
+        updateSongPositions();
     }
 
     private function loadDifficulties():Void
@@ -624,11 +624,13 @@ class FreeplayState extends FlxState
             backgroundTween = null;
         }
 
-        if (cameraTween != null)
+        for (tween in songTweens)
         {
-            cameraTween.cancel();
-            cameraTween = null;
+            if (tween != null)
+                tween.cancel();
         }
+
+        songTweens = [];
 
         super.destroy();
     }
