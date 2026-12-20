@@ -9,7 +9,7 @@
     "animations": [
         {
             "name": "idle",
-            "prefix": "idle",
+            "prefix": "BF idle dance instance",
             "fps": 24,
             "loop": false,
             "offsets": [-5, 0],
@@ -17,7 +17,7 @@
         },
         {
             "name": "singLEFTmiss",
-            "prefix": "leftmiss",
+            "prefix": "BF NOTE LEFT MISS instance",
             "fps": 24,
             "loop": false,
             "offsets": [7, 19],
@@ -25,7 +25,7 @@
         },
         {
             "name": "singDOWNmiss",
-            "prefix": "downmiss",
+            "prefix": "BF NOTE DOWN MISS instance",
             "fps": 24,
             "loop": false,
             "offsets": [-15, -19],
@@ -33,7 +33,7 @@
         },
         {
             "name": "singUPmiss",
-            "prefix": "upmiss",
+            "prefix": "BF NOTE UP MISS instance",
             "fps": 24,
             "loop": false,
             "offsets": [184, 17],
@@ -41,7 +41,7 @@
         },
         {
             "name": "singRIGHTmiss",
-            "prefix": "rightmiss",
+            "prefix": "BF NOTE RIGHT MISS instance",
             "fps": 24,
             "loop": false,
             "offsets": [-44, 22],
@@ -49,7 +49,7 @@
         },
         {
             "name": "hey",
-            "prefix": "hey",
+            "prefix": "BF HEY!! instance",
             "fps": 24,
             "loop": false,
             "offsets": [-3, 5],
@@ -57,7 +57,7 @@
         },
         {
             "name": "hurt",
-            "prefix": "hurt",
+            "prefix": "BF Hurt instance",
             "fps": 24,
             "loop": false,
             "offsets": [14, 18],
@@ -65,7 +65,7 @@
         },
         {
             "name": "scared",
-            "prefix": "scared",
+            "prefix": "BF Scared instance",
             "fps": 24,
             "loop": true,
             "offsets": [-4, 0],
@@ -73,7 +73,7 @@
         },
         {
             "name": "dodge",
-            "prefix": "dodge",
+            "prefix": "BF Dodge instance",
             "fps": 24,
             "loop": false,
             "offsets": [-10, -16],
@@ -81,7 +81,7 @@
         },
         {
             "name": "attack",
-            "prefix": "attack",
+            "prefix": "BF Attack instance",
             "fps": 24,
             "loop": false,
             "offsets": [294, 267],
@@ -89,7 +89,7 @@
         },
         {
             "name": "pre-attack",
-            "prefix": "pre-attack",
+            "prefix": "BF Pre Attack instance",
             "fps": 24,
             "loop": false,
             "offsets": [-40, -40],
@@ -97,7 +97,7 @@
         },
         {
             "name": "singLEFT",
-            "prefix": "left",
+            "prefix": "BF NOTE LEFT instance",
             "fps": 24,
             "loop": false,
             "offsets": [5, -6],
@@ -105,7 +105,7 @@
         },
         {
             "name": "singDOWN",
-            "prefix": "down",
+            "prefix": "BF NOTE DOWN instance",
             "fps": 24,
             "loop": false,
             "offsets": [-20, -51],
@@ -113,7 +113,7 @@
         },
         {
             "name": "singUP",
-            "prefix": "up",
+            "prefix": "BF NOTE UP instance",
             "fps": 24,
             "loop": false,
             "offsets": [-46, 27],
@@ -121,7 +121,7 @@
         },
         {
             "name": "singRIGHT",
-            "prefix": "right",
+            "prefix": "BF NOTE RIGHT instance",
             "fps": 24,
             "loop": false,
             "offsets": [-48, -7],
