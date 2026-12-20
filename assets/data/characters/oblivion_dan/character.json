@@ -8,40 +8,40 @@
     "singDuration": 6.1,
     "animations": [
         {
-            "anim": "idle",
-            "name": "obliviondan idle",
+            "name": "idle",
+            "prefix": "obliviondan idle",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [310, 890]
         },
         {
-            "anim": "singUP",
-            "name": "obliviondan up",
+            "name": "singUP",
+            "prefix": "obliviondan up",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [259, 573]
         },
         {
-            "anim": "singLEFT",
-            "name": "obliviondan left",
+            "name": "singLEFT",
+            "prefix": "obliviondan left",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [817, 954]
         },
         {
-            "anim": "singDOWN",
-            "name": "obliviondan down",
+            "name": "singDOWN",
+            "prefix": "obliviondan down",
             "fps": 24,
             "loop": false,
             "indices": [],
             "offsets": [547, 791]
         },
         {
-            "anim": "singRIGHT",
-            "name": "obliviondan right",
+            "name": "singRIGHT",
+            "prefix": "obliviondan right",
             "fps": 24,
             "loop": false,
             "indices": [],
