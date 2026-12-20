@@ -229,23 +229,29 @@ if (stageName == null || stageName.length == 0)
 stageManager = new StageManager(this);
 add(stageManager);
 
-stageManager.loadStage(SONG.stage);
+stageManager.loadStage(stageName);
 
 if (stageManager.cameraZoom > 0)
     camGame.zoom = stageManager.cameraZoom;
 
-    defaultCamZoom = camGame.zoom;
-    defaultHudZoom = camHUD.zoom;
+defaultCamZoom = camGame.zoom;
+defaultHudZoom = camHUD.zoom;
+
 
 trace("Saxe: Loaded Stage: " + stageName);
         
         createCharacters();
 
-        camFollow = FlxPoint.get();
-        camFollowPos = FlxPoint.get();
+camFollow = FlxPoint.get();
+camFollowPos = FlxPoint.get();
 
-        moveCameraToCharacter(dad);
-        camFollowPos.copyFrom(camFollow);
+if (SONG.song.toLowerCase() == "tutorial")
+    moveCameraToCharacter(gf);
+else
+    moveCameraToCharacter(dad);
+
+camFollowPos.copyFrom(camFollow);
+
 
         createReceptors();
 createGroups();
@@ -461,27 +467,34 @@ function finishCountdown():Void
     }
 }
 
-    function cameraBeat():Void
+    
+function cameraBeat():Void
 {
-    if (!cameraBeatEnabled)
+    if (!cameraBeatEnabled || camGame == null || camHUD == null)
         return;
 
     camGame.zoom += cameraBeatZoom;
     camHUD.zoom += hudBeatZoom;
 }
-    function updateCameraBeat(elapsed:Float):Void
-{function cameraBeat():Void
+
+function updateCameraBeat(elapsed:Float):Void
 {
-    if (
-        !cameraBeatEnabled ||
-        camGame == null ||
-        camHUD == null
-    )
+    if (!cameraBeatEnabled || camGame == null || camHUD == null)
         return;
 
-    camGame.zoom += cameraBeatZoom;
-    camHUD.zoom += hudBeatZoom;
+    camGame.zoom = FlxMath.lerp(
+        camGame.zoom,
+        defaultCamZoom,
+        1 - Math.exp(-5 * elapsed)
+    );
+
+    camHUD.zoom = FlxMath.lerp(
+        camHUD.zoom,
+        defaultHudZoom,
+        1 - Math.exp(-5 * elapsed)
+    );
 }
+
  
     function createHealthBar():Void
 {
@@ -881,7 +894,7 @@ function createCharacters():Void
     add(dad);
     add(boyfriend);
 
-    boyfriend.flipX = false;
+    //boyfriend.flipX = false;
 
     if (SONG.song.toLowerCase() == "tutorial"){remove(dad, true);}
 
@@ -1526,7 +1539,7 @@ else
             removeNote(note);
     }
 
-    function updateBoyfriendDance(elapsed:Float):Void
+function updateBoyfriendDance(elapsed:Float):Void
 {
     if (
         boyfriend == null ||
@@ -1534,12 +1547,10 @@ else
     )
         return;
 
-    if (
-        StringTools.startsWith(
-            boyfriend.animation.curAnim.name,
-            "sing"
-        )
-    )
+    if (StringTools.startsWith(
+        boyfriend.animation.curAnim.name,
+        "sing"
+    ))
     {
         if (boyfriend.holdTimer >= boyfriend.singDuration)
         {
