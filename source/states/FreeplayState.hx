@@ -103,7 +103,6 @@ class FreeplayState extends FlxState
             );
         }
 
-        // Branco significa que a imagem não sofre alteração de tonalidade.
         background.color = FlxColor.WHITE;
         background.alpha = 1;
         background.scrollFactor.set(0, 0);
@@ -123,7 +122,7 @@ class FreeplayState extends FlxState
             backgroundTween = null;
         }
 
-        // Garante alpha totalmente opaco.
+        // 
         targetColor = targetColor | 0xFF000000;
 
         backgroundTween = FlxTween.color(
