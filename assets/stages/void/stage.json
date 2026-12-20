@@ -1,0 +1,35 @@
+{
+  "name": "void",
+  "cameraZoom": 0.45,
+  "boyfriend": {
+    "x": 870,
+    "y": 450
+  },
+  "girlfriend": {
+    "x": 40000,
+    "y": 13000
+  },
+  "opponent": {
+    "x": 100,
+    "y": 100
+  },
+  "objects": [
+    {
+      "name": "bg",
+      "image": "UNKNOWNBG",
+      "x": -840,
+      "y": -480,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 5,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "uSpeed": 6,
+          "uFrequency": 228
+        }
+      ]
+    }
+  ]
+}
