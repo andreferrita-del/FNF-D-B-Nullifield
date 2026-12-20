@@ -894,7 +894,7 @@ function createCharacters():Void
     add(dad);
     add(boyfriend);
 
-    //boyfriend.flipX = false;
+    boyfriend.flipX = false;
 
     if (SONG.song.toLowerCase() == "tutorial"){remove(dad, true);}
 
@@ -1529,6 +1529,7 @@ function spawnNotes():Void
     if (SONG.song.toLowerCase() == "tutorial")
     moveCameraToCharacter(gf);
 else
+    playCharacterSing(dad, note.noteData);
     moveCameraToCharacter(dad);
 
 }
