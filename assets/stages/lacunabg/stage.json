@@ -20,7 +20,7 @@
                     "name": "GlitchShader",
                     "values": {
                         "uSpeed": 3.0,
-                        "uFrequency": 5.0,
+                        "uFrequency": 500.0,
                         "uWaveAmplitude": 0.1
                     }
                 }
