@@ -13,8 +13,6 @@ import flixel.tweens.FlxTween;
 import flixel.tweens.FlxEase;
 import flixel.graphics.frames.FlxAtlasFrames;
 
-import options.OptionsState;
-
 class MainMenuState extends FlxState
 {
     public static var curSelected:Int = 0;
@@ -22,10 +20,8 @@ class MainMenuState extends FlxState
     private var menuItems:FlxTypedGroup<FlxSprite>;
 
     private var options:Array<String> = [
-        "story_mode",
         "freeplay",
-        "donate",
-        "options"
+        "donate"
     ];
 
     private var selectedSomething:Bool = false;
@@ -94,7 +90,7 @@ class MainMenuState extends FlxState
             0,
             55,
             FlxG.width,
-            "SAXE ENGINE"
+            "D&B nullified"
         );
 
         title.setFormat(
@@ -111,7 +107,7 @@ class MainMenuState extends FlxState
             0,
             120,
             FlxG.width,
-            "A FRIDAY NIGHT FUNKIN' ENGINE"
+            "Mod Port by: andreferrita-del"
         );
 
         subtitle.setFormat(
@@ -367,22 +363,12 @@ class MainMenuState extends FlxState
             {
                 case 0:
                     FlxG.switchState(
-                        () -> new StoryMenuState()
-                    );
-
-                case 1:
-                    FlxG.switchState(
                         () -> new FreeplayState()
                     );
 
-                case 2:
+                case 1:
                     FlxG.openURL("https://github.com/andreferrita-del/FNF-Saxe-Engine/");
                     selectedSomething = false;
-
-                case 3:
-                    FlxG.switchState(
-                        () -> new OptionsState()
-                    );
             }
         });
     }
