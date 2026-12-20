@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<TextureAtlas imagePath="pngIntercosmic.png">
+	<!-- Created with Adobe Animate version 21.0.6.41649 -->
+	<!-- http://www.adobe.com/products/animate.html -->
+	<SubTexture name="pngdown0000" x="0" y="0" width="475" height="438" pivotX="237.45" pivotY="493.2" frameX="0" frameY="-493" frameWidth="727" frameHeight="931"/>
+	<SubTexture name="pngdown0001" x="477" y="0" width="563" height="586" frameX="-164" frameY="-133" frameWidth="727" frameHeight="931"/>
+	<SubTexture name="pngdown0002" x="1042" y="0" width="642" height="633" frameX="-45" frameY="0" frameWidth="727" frameHeight="931"/>
+	<SubTexture name="pngdown0003" x="1686" y="0" width="572" height="545" frameX="-8" frameY="-10" frameWidth="727" frameHeight="931"/>
+	<SubTexture name="pngdown0004" x="2260" y="0" width="501" height="467" frameX="-1" frameY="-42" frameWidth="727" frameHeight="931"/>
+	<SubTexture name="pngdown0005" x="1427" y="635" width="475" height="437" frameX="0" frameY="-56" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0000" x="2763" y="0" width="711" height="29" pivotX="355.6" pivotY="487.85" frameX="0" frameY="-459" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0001" x="3476" y="0" width="445" height="488" frameX="-133" frameY="0" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0002" x="0" y="635" width="467" height="450" frameX="-122" frameY="-38" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0003" x="469" y="635" width="479" height="431" frameX="-116" frameY="-57" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0004" x="950" y="635" width="475" height="438" frameX="-118" frameY="-50" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngidle0005" x="1427" y="635" width="475" height="437" frameX="-118" frameY="-50" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngleft0000" x="1904" y="635" width="985" height="437" pivotX="747" pivotY="499.6" frameX="0" frameY="-62" frameWidth="985" frameHeight="499"/>
+	<SubTexture name="pngleft0001" x="2891" y="635" width="654" height="499" frameX="-331" frameY="0" frameWidth="985" frameHeight="499"/>
+	<SubTexture name="pngleft0002" x="0" y="1136" width="558" height="476" frameX="-427" frameY="-23" frameWidth="985" frameHeight="499"/>
+	<SubTexture name="pngleft0003" x="560" y="1136" width="508" height="455" frameX="-477" frameY="-44" frameWidth="985" frameHeight="499"/>
+	<SubTexture name="pngleft0004" x="1070" y="1136" width="483" height="441" frameX="-502" frameY="-58" frameWidth="985" frameHeight="499"/>
+	<SubTexture name="pngleft0005" x="1427" y="635" width="475" height="437" frameX="-510" frameY="-62" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngright0000" x="1555" y="1136" width="986" height="437" pivotX="237.45" pivotY="499.85" frameX="0" frameY="-62" frameWidth="986" frameHeight="499"/>
+	<SubTexture name="pngright0001" x="2543" y="1136" width="655" height="499" frameX="0" frameY="0" frameWidth="986" frameHeight="499"/>
+	<SubTexture name="pngright0002" x="3200" y="1136" width="558" height="476" frameX="0" frameY="-23" frameWidth="986" frameHeight="499"/>
+	<SubTexture name="pngright0003" x="0" y="1637" width="508" height="455" frameX="0" frameY="-44" frameWidth="986" frameHeight="499"/>
+	<SubTexture name="pngright0004" x="510" y="1637" width="483" height="441" frameX="0" frameY="-58" frameWidth="986" frameHeight="499"/>
+	<SubTexture name="pngright0005" x="1427" y="635" width="475" height="437" frameX="0" frameY="-62" frameWidth="711" frameHeight="488"/>
+	<SubTexture name="pngup0000" x="995" y="1637" width="33" height="857" pivotX="237.45" pivotY="857.25" frameX="-221" frameY="0" frameWidth="475" frameHeight="857"/>
+	<SubTexture name="pngup0001" x="1030" y="1637" width="299" height="605" frameX="-88" frameY="-252" frameWidth="475" frameHeight="857"/>
+	<SubTexture name="pngup0002" x="1331" y="1637" width="387" height="521" frameX="-44" frameY="-336" frameWidth="475" frameHeight="857"/>
+	<SubTexture name="pngup0003" x="1720" y="1637" width="439" height="472" frameX="-18" frameY="-385" frameWidth="475" frameHeight="857"/>
+	<SubTexture name="pngup0004" x="2161" y="1637" width="466" height="445" frameX="-5" frameY="-412" frameWidth="475" frameHeight="857"/>
+	<SubTexture name="pngup0005" x="1427" y="635" width="475" height="437" frameX="0" frameY="-420" frameWidth="711" frameHeight="488"/>
+</TextureAtlas>
