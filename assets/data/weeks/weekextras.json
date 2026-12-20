@@ -1,0 +1,41 @@
+{
+  "id": "weekextras",
+  "name": "EXTRAS",
+  "storyName": "extras",
+  "weekBackground": "",
+  "unlockAfter": null,
+  "songs": [
+    {
+      "name": "-- extra songs --",
+      "character": "noth",
+      "color": "#FFFFFF"
+    },
+    {
+      "name": "unknownbambi",
+      "character": "unknownbambi",
+      "color": "#000000"
+    },
+    {
+      "name": "fatigue",
+      "character": "dave",
+      "color": "#4B0000"
+    },
+    {
+      "name": "macrosm",
+      "character": "marc",
+      "color": "#00009B"
+    }
+  ],
+  "difficulties": [
+    "Nerfed",
+    "Insane"
+  ],
+  "defaultDifficulty": "Nerfed",
+  "characters": {
+    "player": "",
+    "opponent": "",
+    "girlfriend": ""
+  },
+  "storyMode": false,
+  "freeplay": true
+}
