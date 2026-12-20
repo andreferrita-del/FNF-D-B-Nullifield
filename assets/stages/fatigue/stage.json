@@ -1,0 +1,35 @@
+{
+  "name": "fatigue",
+  "cameraZoom": 0.4,
+  "boyfriend": {
+    "x": 770,
+    "y": 100
+  },
+  "girlfriend": {
+    "x": 40000,
+    "y": 130
+  },
+  "opponent": {
+    "x": -200,
+    "y": 100
+  },
+  "objects": [
+    {
+      "name": "background",
+      "image": "fatiguebg",
+      "x": -1200,
+      "y": -800,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 2.3,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "uSpeed": 6,
+          "uFrequency": 54
+        }
+      ]
+    }
+  ]
+}
