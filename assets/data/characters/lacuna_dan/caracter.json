@@ -1,0 +1,51 @@
+{
+    "image": "LacundaDan",
+    "scale": 1.1,
+    "flipX": false,
+    "antialiasing": true,
+    "position": [-5, 350],
+    "cameraPosition": [-510, -663],
+    "singDuration": 6.1,
+    "animations": [
+        {
+            "anim": "idle",
+            "name": "LacundaDan idle",
+            "fps": 24,
+            "loop": false,
+            "indices": [],
+            "offsets": [320, 680]
+        },
+        {
+            "anim": "singUP",
+            "name": "LacundaDan up",
+            "fps": 24,
+            "loop": false,
+            "indices": [],
+            "offsets": [299, 756]
+        },
+        {
+            "anim": "singLEFT",
+            "name": "LacundaDan left",
+            "fps": 24,
+            "loop": false,
+            "indices": [],
+            "offsets": [507, 594]
+        },
+        {
+            "anim": "singRIGHT",
+            "name": "LacundaDan right",
+            "fps": 24,
+            "loop": false,
+            "indices": [],
+            "offsets": [46, 592]
+        },
+        {
+            "anim": "singDOWN",
+            "name": "LacundaDan down",
+            "fps": 24,
+            "loop": false,
+            "indices": [],
+            "offsets": [337, 391]
+        }
+    ]
+}
