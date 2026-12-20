@@ -1,0 +1,35 @@
+{
+  "name": "macrosm",
+  "cameraZoom": 0.3,
+  "boyfriend": {
+    "x": 920,
+    "y": -350
+  },
+  "girlfriend": {
+    "x": 265,
+    "y": -90000
+  },
+  "opponent": {
+    "x": -320,
+    "y": -335
+  },
+  "objects": [
+    {
+      "name": "macrosm_bg",
+      "image": "macrosm_bg",
+      "x": -1550,
+      "y": -880,
+      "scrollX": 0,
+      "scrollY": 0,
+      "scale": 1.8,
+      "antialiasing": true,
+      "shaders": [
+        {
+          "name": "GlitchShader",
+          "uSpeed": 5,
+          "uFrequency": 50
+        }
+      ]
+    }
+  ]
+}
