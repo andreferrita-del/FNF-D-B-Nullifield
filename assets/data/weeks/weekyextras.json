@@ -27,10 +27,9 @@
     }
   ],
   "difficulties": [
-    "Nerfed",
-    "Insane"
+    "Normal"
   ],
-  "defaultDifficulty": "Nerfed",
+  "defaultDifficulty": "Normal",
   "characters": {
     "player": "",
     "opponent": "",
