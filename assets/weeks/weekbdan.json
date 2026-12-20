@@ -27,10 +27,9 @@
     }
   ],
   "difficulties": [
-    "Nerfed",
-    "Insane"
+    "Normal"
   ],
-  "defaultDifficulty": "Insane",
+  "defaultDifficulty": "Normal",
   "characters": {
     "player": "bf",
     "opponent": "dan",
