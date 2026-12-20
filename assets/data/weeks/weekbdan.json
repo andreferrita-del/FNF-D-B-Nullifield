@@ -1,0 +1,40 @@
+{
+"id": "weekbdan",
+"name": "DAN'S DIMENSION",
+"storyName": "dan's dimension",
+"weekBackground": "dan",
+"unlockAfter": null,
+"songs": [
+{
+"name": "omission",
+"character": "dan",
+"color": "#000000"
+},
+{
+"name": "inexcusable",
+"character": "angrydan",
+"color": "#000000"
+},
+{
+"name": "lacuna",
+"character": "lacunda",
+"color": "#788C8C"
+},
+{
+"name": "oblivion",
+"character": "oblivdan",
+"color": "#FFFFFF"
+}
+],
+"difficulties": [
+"Normal"
+],
+"defaultDifficulty": "Normal",
+"characters": {
+"player": "bf",
+"opponent": "dan",
+"girlfriend": "gf"
+},
+"storyMode": true,
+"freeplay": true
+}
