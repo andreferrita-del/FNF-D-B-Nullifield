@@ -202,7 +202,7 @@ class EventLoader
     FlxTween.tween(
         PlayState.camGame,
         {zoom: zoom},
-        duration,
+        0.5,
         {
             ease: FlxEase.sineInOut
         }
@@ -387,7 +387,7 @@ class EventLoader
 
             FlxTween.tween(
                 receptor,
-                {y: targetY+250},
+                {y: targetY+350},
                 0.5,
                 {
                     ease: FlxEase.sineInOut
