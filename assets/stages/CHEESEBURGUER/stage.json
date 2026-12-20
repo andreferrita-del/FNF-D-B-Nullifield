@@ -1,23 +1,7 @@
 {
     "name": "CHEESEBURGER",
     "cameraZoom": 0.5,
-    "background": "cheeseburger",
-
-    "boyfriend": {
-        "x": 870,
-        "y": 100
-    },
-
-    "opponent": {
-        "x": -200,
-        "y": 100
-    },
-
-    "girlfriend": {
-        "x": -9000,
-        "y": 130
-    },
-
+    "background": "",
     "objects": [
         {
             "name": "cheeseburger",
@@ -39,5 +23,17 @@
                 }
             ]
         }
-    ]
+    ],
+    "boyfriend": {
+        "x": 870,
+        "y": 100
+    },
+    "girlfriend": {
+        "x": -9000,
+        "y": 130
+    },
+    "opponent": {
+        "x": -200,
+        "y": 100
+    }
 }
