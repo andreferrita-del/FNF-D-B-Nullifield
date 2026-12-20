@@ -4,7 +4,7 @@
     "flipX": false,
     "antialiasing": true,
     "position": [-5, 350],
-    "cameraPosition": [-1000, -1133],
+    "cameraPosition": [0, 0],
     "singDuration": 6.1,
     "animations": [
         {
