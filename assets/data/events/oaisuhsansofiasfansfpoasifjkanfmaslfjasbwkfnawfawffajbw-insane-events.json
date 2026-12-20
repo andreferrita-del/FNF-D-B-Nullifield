@@ -1,0 +1,46 @@
+{
+	"song": {
+		"events": [
+			[
+				154285.714285714,
+				[
+					[
+						"Change Character",
+						"1",
+						"intermosic"
+					]
+				]
+			],
+			[
+				181714.285714286,
+				[
+					[
+						"Change Character",
+						"2",
+						"intermosic"
+					]
+				]
+			],
+			[
+				181732.142857143,
+				[
+					[
+						"Change Character",
+						"1",
+						"realeropposition"
+					]
+				]
+			],
+			[
+				209142.857142858,
+				[
+					[
+						"FadeScreen",
+						"1",
+						"7"
+					]
+				]
+			]
+		]
+	}
+}
