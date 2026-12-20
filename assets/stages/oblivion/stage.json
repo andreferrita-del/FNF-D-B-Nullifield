@@ -1,0 +1,44 @@
+{
+    "name": "oblivion",
+    "cameraZoom": 0.3,
+    "background": "oblivionbg",
+
+    "boyfriend": {
+        "x": 920,
+        "y": -550
+    },
+
+    "girlfriend": {
+        "x": 265,
+        "y": -9000
+    },
+
+    "opponent": {
+        "x": -320,
+        "y": -535
+    },
+
+    "objects": [
+        {
+            "name": "oblivionbg",
+            "image": "oblivionbg",
+            "x": -1500,
+            "y": -900,
+            "scrollX": 0,
+            "scrollY": 0,
+            "scale": 1.7,
+            "antialiasing": true,
+
+            "shaders": [
+                {
+                    "name": "GlitchShader",
+                    "values": {
+                        "uSpeed": 15,
+                        "uFrequency": 500,
+                        "uWaveAmplitude": 0.1
+                    }
+                }
+            ]
+        }
+    ]
+}
