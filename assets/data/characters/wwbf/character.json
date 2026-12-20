@@ -1,0 +1,131 @@
+{
+  "image": "bfwhhj",
+  "scale": 1,
+  "flipX": true,
+  "antialiasing": true,
+  "position": [0, 350],
+  "cameraPosition": [0, 0],
+  "singDuration": 4,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "BF idle dance",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-5, 0],
+      "indices": []
+    },
+    {
+      "name": "singLEFT",
+      "prefix": "BF NOTE LEFT0",
+      "fps": 24,
+      "loop": false,
+      "offsets": [5, -6],
+      "indices": []
+    },
+    {
+      "name": "singDOWN",
+      "prefix": "BF NOTE DOWN0",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-20, -51],
+      "indices": []
+    },
+    {
+      "name": "singUP",
+      "prefix": "BF NOTE UP0",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-46, 27],
+      "indices": []
+    },
+    {
+      "name": "singRIGHT",
+      "prefix": "BF NOTE RIGHT0",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-48, -7],
+      "indices": []
+    },
+    {
+      "name": "singLEFTmiss",
+      "prefix": "BF NOTE LEFT MISS",
+      "fps": 24,
+      "loop": false,
+      "offsets": [7, 19],
+      "indices": []
+    },
+    {
+      "name": "singDOWNmiss",
+      "prefix": "BF NOTE DOWN MISS",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-15, -19],
+      "indices": []
+    },
+    {
+      "name": "singUPmiss",
+      "prefix": "BF NOTE UP MISS",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-46, 27],
+      "indices": []
+    },
+    {
+      "name": "singRIGHTmiss",
+      "prefix": "BF NOTE RIGHT MISS",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-44, 22],
+      "indices": []
+    },
+    {
+      "name": "hey",
+      "prefix": "BF HEY",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-3, 5],
+      "indices": []
+    },
+    {
+      "name": "hurt",
+      "prefix": "BF hit",
+      "fps": 24,
+      "loop": false,
+      "offsets": [14, 18],
+      "indices": []
+    },
+    {
+      "name": "scared",
+      "prefix": "BF idle shaking",
+      "fps": 24,
+      "loop": true,
+      "offsets": [-4, 0],
+      "indices": []
+    },
+    {
+      "name": "dodge",
+      "prefix": "boyfriend dodge",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-10, -16],
+      "indices": []
+    },
+    {
+      "name": "attack",
+      "prefix": "boyfriend attack",
+      "fps": 24,
+      "loop": false,
+      "offsets": [294, 267],
+      "indices": []
+    },
+    {
+      "name": "pre-attack",
+      "prefix": "bf pre attack",
+      "fps": 24,
+      "loop": false,
+      "offsets": [-40, -40],
+      "indices": []
+    }
+  ]
+}
