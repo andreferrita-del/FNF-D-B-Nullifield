@@ -1,0 +1,31 @@
+
+{
+  "id": "weekainmbis",
+  "name": "PINBALLS",
+  "storyName": "crazed confliction",
+  "weekBackground": "inbmis",
+  "unlockAfter": null,
+  "songs": [
+    {
+      "name": "insane",
+      "character": "inmbis",
+      "color": "#3C3C3C"
+    },
+    {
+      "name": "unstable",
+      "character": "uinmbis",
+      "color": "#141414"
+    }
+  ],
+  "difficulties": [
+    "Normal"
+  ],
+  "defaultDifficulty": "Normal",
+  "characters": {
+    "player": "bf_contrast",
+    "opponent": "inmbis",
+    "girlfriend": "gf"
+  },
+  "storyMode": true,
+  "freeplay": true
+}
