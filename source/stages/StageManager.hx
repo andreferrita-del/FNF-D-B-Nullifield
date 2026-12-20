@@ -136,8 +136,6 @@ class StageManager extends FlxBasic
                 );
             }
 
-            FlxG.camera.zoom = cameraZoom;
-
             var objects:Dynamic = Reflect.field(raw, "objects");
 
             if (objects != null && Std.isOfType(objects, Array))
@@ -423,8 +421,6 @@ class StageManager extends FlxBasic
         boyfriendPosition = {x: 770, y: 100};
         opponentPosition = {x: 100, y: 100};
         girlfriendPosition = {x: 400, y: 130};
-
-        FlxG.camera.zoom = cameraZoom;
     }
 
     public function clearStage():Void
