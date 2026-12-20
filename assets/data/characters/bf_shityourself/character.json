@@ -16,32 +16,32 @@
             "indices": []
         },
         {
-            "name": "leftmiss",
-            "prefix": "singLEFTmiss",
+            "name": "singLEFTmiss",
+            "prefix": "leftmiss",
             "fps": 24,
             "loop": false,
             "offsets": [7, 19],
             "indices": []
         },
         {
-            "name": "downmiss",
-            "prefix": "singDOWNmiss",
+            "name": "singDOWNmiss",
+            "prefix": "downmiss",
             "fps": 24,
             "loop": false,
             "offsets": [-15, -19],
             "indices": []
         },
         {
-            "name": "upmiss",
-            "prefix": "singUPmiss",
+            "name": "singUPmiss",
+            "prefix": "upmiss",
             "fps": 24,
             "loop": false,
             "offsets": [184, 17],
             "indices": []
         },
         {
-            "name": "rightmiss",
-            "prefix": "singRIGHTmiss",
+            "name": "singRIGHTmiss",
+            "prefix": "rightmiss",
             "fps": 24,
             "loop": false,
             "offsets": [-44, 22],
@@ -96,32 +96,32 @@
             "indices": []
         },
         {
-            "name": "left",
-            "prefix": "singLEFT",
+            "name": "singLEFT",
+            "prefix": "left",
             "fps": 24,
             "loop": false,
             "offsets": [5, -6],
             "indices": []
         },
         {
-            "name": "down",
-            "prefix": "singDOWN",
+            "name": "singDOWN",
+            "prefix": "down",
             "fps": 24,
             "loop": false,
             "offsets": [-20, -51],
             "indices": []
         },
         {
-            "name": "up",
-            "prefix": "singUP",
+            "name": "singUP",
+            "prefix": "up",
             "fps": 24,
             "loop": false,
             "offsets": [-46, 27],
             "indices": []
         },
         {
-            "name": "right",
-            "prefix": "singRIGHT",
+            "name": "singRIGHT",
+            "prefix": "right",
             "fps": 24,
             "loop": false,
             "offsets": [-48, -7],
