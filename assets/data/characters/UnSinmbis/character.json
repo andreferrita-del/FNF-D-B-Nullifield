@@ -5,7 +5,6 @@
     "antialiasing": true,
     "position": [-145, 200],
     "cameraPosition": [0, 0],
-    "singDuration": 3.0,
     "animations": [
         {
             "anim": "singUP",
