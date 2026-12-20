@@ -1,0 +1,36 @@
+{
+    "id": "weekspace",
+    "name": "space",
+    "storyName": "lost in space...",
+    "weekBackground": "spaci",
+    "unlockAfter": null,
+    "startUnlocked": true,
+    "storyMode": true,
+    "freeplay": true,
+    "difficulties": [
+        "Normal"
+    ],
+    "defaultDifficulty": "Normal",
+    "songs": [
+        {
+            "name": "astray",
+            "character": "spaci1",
+            "color": "#505050"
+        },
+        {
+            "name": "bewilderment",
+            "character": "spaci2",
+            "color": "#282828"
+        },
+        {
+            "name": "singularity",
+            "character": "sing",
+            "color": "#000000"
+        }
+    ],
+    "characters": {
+        "player": "bf",
+        "opponent": "",
+        "girlfriend": "gf"
+    }
+}
