@@ -1,0 +1,15 @@
+<?xml version='1.0' encoding='utf-8'?>
+<TextureAtlas imagePath="obliviondan.png"><SubTexture name="obliviondan idle0000" x="0" y="0" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan right0000" x="1604" y="0" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan right0001" x="3208" y="0" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan right0002" x="4812" y="0" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan up0000" x="0" y="1604" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan up0001" x="1604" y="1604" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan up0002" x="3208" y="1604" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan left0000" x="4812" y="1604" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan left0001" x="0" y="3208" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan left0002" x="1604" y="3208" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan down0000" x="3208" y="3208" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan down0001" x="4812" y="3208" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+<SubTexture name="obliviondan down0002" x="0" y="4812" width="1604" height="1604" frameX="0" frameY="0" frameWidth="1604" frameHeight="1604" />
+</TextureAtlas>
