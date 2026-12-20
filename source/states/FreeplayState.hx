@@ -74,52 +74,51 @@ class FreeplayState extends FlxState
     }
 
     private function loadWeeks():Void
+{
+    weeks = SaxeWeek.loadAll();
+    songs = [];
+
+    trace("Freeplay: " + weeks.length + " weeks found.");
+
+    for (weekIndex in 0...weeks.length)
     {
-        weeks = SaxeWeek.loadAll();
-        songs = [];
+        var week:SaxeWeek = weeks[weekIndex];
 
-        for (weekIndex in 0...weeks.length)
+        if (week == null)
+            continue;
+
+        if (!week.freeplay)
+            continue;
+
+        if (week.songs == null)
+            continue;
+
+        trace("Freeplay: Loading week: " + week.weekName);
+
+        for (song in week.songs)
         {
-            var week:SaxeWeek = weeks[weekIndex];
-
-            if (week == null || week.songs == null)
+            if (song == null || song.name == null || song.name == "")
                 continue;
 
-            for (song in week.songs)
-            {
-                if (song == null || song.name == null)
-                    continue;
+            var character:String = song.character;
 
-                var character = song.character;
+            if (character == null || character == "")
+                character = "bf";
 
-                if (character == null || character.length == 0)
-                    character = "bf";
+            songs.push(new FreeplaySong(
+                song.name,
+                character,
+                weekIndex,
+                week.weekName,
+                song.color
+            ));
 
-                songs.push(new FreeplaySong(
-                    song.name,
-                    character,
-                    weekIndex,
-                    week.weekName,
-                    song.color
-                ));
-            }
+            trace("Freeplay: Song loaded: " + song.name);
         }
     }
 
-    private function createBackground():Void
-    {
-        background = new FlxSprite();
-
-        background.loadGraphic("assets/images/menu-ui/menuDesat.png");
-        background.setGraphicSize(FlxG.width, FlxG.height);
-        background.updateHitbox();
-
-        background.antialiasing = true;
-        background.color = FlxColor.fromRGB(146, 113, 253);
-
-        add(background);
-    }
-
+    trace("Freeplay: Total songs loaded: " + songs.length);
+}
     private function createHeader():Void
     {
         titleText = new FlxText(
