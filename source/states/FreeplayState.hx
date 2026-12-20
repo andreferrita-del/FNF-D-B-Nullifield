@@ -51,7 +51,6 @@ class FreeplayState extends FlxState
 
     #if mobile
     private var mobilePad:FlxVirtualPad;
-
     private var lastUp:Bool = false;
     private var lastDown:Bool = false;
     #end
@@ -104,8 +103,11 @@ class FreeplayState extends FlxState
             );
         }
 
-        background.color = FlxColor.fromRGB(146, 113, 253);
+        // Branco significa que a imagem não sofre alteração de tonalidade.
+        background.color = FlxColor.WHITE;
+        background.alpha = 1;
         background.scrollFactor.set(0, 0);
+        background.cameras = [FlxG.camera];
 
         add(background);
     }
@@ -120,6 +122,9 @@ class FreeplayState extends FlxState
             backgroundTween.cancel();
             backgroundTween = null;
         }
+
+        // Garante alpha totalmente opaco.
+        targetColor = targetColor | 0xFF000000;
 
         backgroundTween = FlxTween.color(
             background,
