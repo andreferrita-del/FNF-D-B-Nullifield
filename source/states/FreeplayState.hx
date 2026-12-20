@@ -31,6 +31,9 @@ class FreeplayState extends FlxState
     private var background:FlxSprite;
     private var backgroundTween:FlxTween;
 
+    private var cameraTween:FlxTween;
+    private var cameraTargetY:Float = 0;
+
     private var titleText:FlxText;
     private var infoText:FlxText;
     private var difficultyText:FlxText;
@@ -126,6 +129,42 @@ class FreeplayState extends FlxState
                 onComplete: function(tween:FlxTween)
                 {
                     backgroundTween = null;
+                }
+            }
+        );
+    }
+
+    private function updateCameraPosition():Void
+    {
+        if (songGroup == null || songs.length == 0)
+            return;
+
+        var selectedText:FlxText = songGroup.members[curSelected];
+
+        if (selectedText == null)
+            return;
+
+        cameraTargetY = selectedText.y
+            - (FlxG.height * 0.5)
+            + (selectedText.height * 0.5);
+
+        cameraTargetY = Math.max(0, cameraTargetY);
+
+        if (cameraTween != null)
+        {
+            cameraTween.cancel();
+            cameraTween = null;
+        }
+
+        cameraTween = FlxTween.tween(
+            FlxG.camera.scroll,
+            {y: cameraTargetY},
+            0.45,
+            {
+                ease: FlxEase.quadOut,
+                onComplete: function(tween:FlxTween)
+                {
+                    cameraTween = null;
                 }
             }
         );
@@ -405,6 +444,7 @@ class FreeplayState extends FlxState
         }
 
         updateDifficultyText();
+        updateCameraPosition();
     }
 
     private function loadDifficulties():Void
@@ -582,6 +622,12 @@ class FreeplayState extends FlxState
         {
             backgroundTween.cancel();
             backgroundTween = null;
+        }
+
+        if (cameraTween != null)
+        {
+            cameraTween.cancel();
+            cameraTween = null;
         }
 
         super.destroy();
