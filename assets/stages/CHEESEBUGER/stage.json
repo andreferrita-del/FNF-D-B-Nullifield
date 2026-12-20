@@ -1,0 +1,39 @@
+{
+    "name": "CHEESEBURGER",
+    "cameraZoom": 0.5,
+    "background": "",
+    "objects": [
+        {
+            "name": "cheeseburger",
+            "image": "cheeseburger",
+            "x": -970,
+            "y": -550,
+            "scrollX": 0,
+            "scrollY": 0,
+            "scale": 2.6,
+            "antialiasing": true,
+            "shaders": [
+                {
+                    "name": "GlitchShader",
+                    "values": {
+                        "uSpeed": 1,
+                        "uFrequency": 5,
+                        "uWaveAmplitude": 0.1
+                    }
+                }
+            ]
+        }
+    ],
+    "boyfriend": {
+        "x": 870,
+        "y": 100
+    },
+    "girlfriend": {
+        "x": -9000,
+        "y": 130
+    },
+    "opponent": {
+        "x": -200,
+        "y": 100
+    }
+}
