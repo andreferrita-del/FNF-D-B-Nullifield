@@ -6,6 +6,8 @@ using StringTools;
 import flixel.FlxG;
 import flixel.FlxState;
 import flixel.FlxSprite;
+import flixel.tweens.FlxTween;
+import flixel.tweens.FlxEase;
 import flixel.text.FlxText;
 import flixel.util.FlxColor;
 import flixel.group.FlxGroup.FlxTypedGroup;
@@ -72,6 +74,58 @@ class FreeplayState extends FlxState
         else
             showEmptyMessage();
     }
+    private var backgroundTween:FlxTween;
+
+private function createBackground():Void
+{
+    background = new FlxSprite();
+
+    if (Assets.exists("assets/images/menu-ui/menuDesat.png"))
+    {
+        background.loadGraphic("assets/images/menu-ui/menuDesat.png");
+        background.setGraphicSize(FlxG.width, FlxG.height);
+        background.updateHitbox();
+    }
+    else
+    {
+        background.makeGraphic(
+            FlxG.width,
+            FlxG.height,
+            FlxColor.BLACK
+        );
+    }
+
+    background.color = FlxColor.fromRGB(146, 113, 253);
+    background.scrollFactor.set(0, 0);
+
+    add(background);
+}
+
+private function smoothBackgroundColor(targetColor:Int):Void
+{
+    if (background == null)
+        return;
+
+    if (backgroundTween != null)
+    {
+        backgroundTween.cancel();
+        backgroundTween = null;
+    }
+
+    backgroundTween = FlxTween.color(
+        background,
+        0.8,
+        background.color,
+        targetColor,
+        {
+            ease: FlxEase.quadOut,
+            onComplete: function(tween:FlxTween)
+            {
+                backgroundTween = null;
+            }
+        }
+    );
+}
 
     private function loadWeeks():Void
 {
@@ -317,7 +371,7 @@ class FreeplayState extends FlxState
 
         var selectedSong = songs[curSelected];
 
-        background.color = selectedSong.color;
+        smoothBackgroundColor(songs[curSelected].color);
 
         for (item in songGroup.members)
         {
