@@ -1,0 +1,50 @@
+{
+    "image": "dan",
+    "scale": 0.9,
+    "flipX": false,
+    "antialiasing": true,
+    "position": [-5, 350],
+    "cameraPosition": [-60, 37],
+    "animations": [
+        {
+            "name": "idle",
+            "prefix": "Dan_Idle",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -50,
+            "offsetY": 70
+        },
+        {
+            "name": "singUP",
+            "prefix": "Dan_Up",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -61,
+            "offsetY": 143
+        },
+        {
+            "name": "singLEFT",
+            "prefix": "Dan_Left",
+            "fps": 24,
+            "loop": false,
+            "offsetX": 137,
+            "offsetY": 74
+        },
+        {
+            "name": "singRIGHT",
+            "prefix": "Dan_Right",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -114,
+            "offsetY": 62
+        },
+        {
+            "name": "singDOWN",
+            "prefix": "Dan_Down",
+            "fps": 24,
+            "loop": false,
+            "offsetX": -43,
+            "offsetY": 21
+        }
+    ]
+}
