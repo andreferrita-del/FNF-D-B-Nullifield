@@ -1,0 +1,19 @@
+{
+  "image": "dave",
+  "scale": 1.5,
+  "flipX": false,
+  "antialiasing": true,
+  "position": [0, 0],
+  "cameraPosition": [-190, -170],
+  "singDuration": 4,
+  "animations": [
+    {
+      "name": "idle",
+      "prefix": "dave",
+      "fps": 24,
+      "loop": false,
+      "offsets": [0, 0],
+      "indices": []
+    }
+  ]
+}
