@@ -1,6 +1,6 @@
 
 {
-  "image": "inbmis",
+  "image": "Inbmis",
   "scale": 2,
   "flipX": false,
   "antialiasing": true,
@@ -9,8 +9,8 @@
     350
   ],
   "cameraPosition": [
-    -710,
-    -673
+    0,
+    0
   ],
   "animations": [
     {
