@@ -7,44 +7,44 @@
     "cameraPosition": [0, 0],
     "animations": [
         {
-            "anim": "singUP",
-            "name": "unstableInmbis up",
+            "name": "singUP",
+            "prefix": "unstableInmbis up",
             "fps": 24,
             "loop": false,
-            "offsets": [399, 413],
-            "indices": []
+            "offsetX": 399,
+            "offsetY": 413
         },
         {
-            "anim": "idle",
-            "name": "unstableInmbis idle",
+            "name": "idle",
+            "prefix": "unstableInmbis idle",
             "fps": 24,
             "loop": false,
-            "offsets": [350, 530],
-            "indices": []
+            "offsetX": 350,
+            "offsetY": 530
         },
         {
-            "anim": "singLEFT",
-            "name": "unstableInmbis left",
+            "name": "singLEFT",
+            "prefix": "unstableInmbis left",
             "fps": 24,
             "loop": false,
-            "offsets": [217, 464],
-            "indices": []
+            "offsetX": 217,
+            "offsetY": 464
         },
         {
-            "anim": "singDOWN",
-            "name": "unstableInmbis down",
+            "name": "singDOWN",
+            "prefix": "unstableInmbis down",
             "fps": 24,
             "loop": false,
-            "offsets": [397, 641],
-            "indices": []
+            "offsetX": 397,
+            "offsetY": 641
         },
         {
-            "anim": "singRIGHT",
-            "name": "unstableInmbis right",
+            "name": "singRIGHT",
+            "prefix": "unstableInmbis right",
             "fps": 24,
             "loop": false,
-            "offsets": [86, 494],
-            "indices": []
+            "offsetX": 86,
+            "offsetY": 494
         }
     ]
 }
