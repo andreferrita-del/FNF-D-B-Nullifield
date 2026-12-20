@@ -137,10 +137,93 @@ class EventLoader
             case "FadeText":
                 fadeText(value1, value2);
 
+            case "Play Animation":
+                playAnimation(value1, value2);
+                
+            case "Opponent Fade":
+                fadeCharacter(PlayState.dad, value1, value2);
+            case "bf fade":
+                fadeCharacter(PlayState.boyfriend, value1, value2);
+
             default:
                 trace("EventLoader: Unknown event: " + name);
         }
     }
+
+    // --------------------------------------------------
+// PLAY ANIMATION
+// --------------------------------------------------
+
+private function playAnimation(
+    animationName:String,
+    characterName:String
+):Void
+{
+    if (animationName == null || animationName.length == 0)
+        return;
+
+    var character:Character = null;
+
+    switch (characterName.toLowerCase())
+    {
+        case "dad", "opponent":
+            character = PlayState.dad;
+
+        case "bf", "boyfriend", "player":
+            character = PlayState.boyfriend;
+
+        case "gf", "girlfriend":
+            character = PlayState.gf;
+
+        default:
+            trace("EventLoader: Unknown animation character: " + characterName);
+            return;
+    }
+
+    if (character == null)
+        return;
+
+    character.playAnim(animationName, true);
+}
+
+// --------------------------------------------------
+// CHARACTER FADE
+// --------------------------------------------------
+
+private function fadeCharacter(
+    character:Character,
+    value1:String,
+    value2:String
+):Void
+{
+    if (character == null)
+        return;
+
+    var duration:Float = parseFloat(value1, 0);
+    var targetAlpha:Float = parseFloat(value2, 1);
+
+    if (duration < 0)
+        duration = 0;
+
+    targetAlpha = Math.max(0, Math.min(1, targetAlpha));
+
+    cancelTween(character);
+
+    if (duration == 0)
+    {
+        character.alpha = targetAlpha;
+        return;
+    }
+
+    FlxTween.tween(
+        character,
+        {alpha: targetAlpha},
+        duration,
+        {
+            ease: FlxEase.linear
+        }
+    );
+}
 
     // --------------------------------------------------
     // HELPERS
