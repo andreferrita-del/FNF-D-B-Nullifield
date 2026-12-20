@@ -29,6 +29,8 @@ class FreeplayState extends FlxState
     private var songGroup:FlxTypedGroup<FlxText>;
 
     private var background:FlxSprite;
+    private var backgroundTween:FlxTween;
+
     private var titleText:FlxText;
     private var infoText:FlxText;
     private var difficultyText:FlxText;
@@ -47,8 +49,6 @@ class FreeplayState extends FlxState
 
     private var lastUp:Bool = false;
     private var lastDown:Bool = false;
-    private var lastAccept:Bool = false;
-    private var lastBack:Bool = false;
     #end
 
     override public function create():Void
@@ -75,105 +75,109 @@ class FreeplayState extends FlxState
         else
             showEmptyMessage();
     }
-    private var backgroundTween:FlxTween;
 
-private function createBackground():Void
-{
-    background = new FlxSprite();
-
-    if (Assets.exists("assets/images/menu-ui/menuDesat.png"))
+    private function createBackground():Void
     {
-        background.loadGraphic("assets/images/menu-ui/menuDesat.png");
-        background.setGraphicSize(FlxG.width, FlxG.height);
-        background.updateHitbox();
+        background = new FlxSprite();
+
+        var backgroundPath:String = "assets/images/menu-ui/menuDesat.png";
+
+        if (Assets.exists(backgroundPath))
+        {
+            background.loadGraphic(backgroundPath);
+            background.setGraphicSize(FlxG.width, FlxG.height);
+            background.updateHitbox();
+        }
+        else
+        {
+            trace("Freeplay background not found: " + backgroundPath);
+
+            background.makeGraphic(
+                FlxG.width,
+                FlxG.height,
+                FlxColor.WHITE
+            );
+        }
+
+        background.color = FlxColor.fromRGB(146, 113, 253);
+        background.scrollFactor.set(0, 0);
+
+        add(background);
     }
-    else
+
+    private function smoothBackgroundColor(targetColor:Int):Void
     {
-        background.makeGraphic(
-            FlxG.width,
-            FlxG.height,
-            FlxColor.BLACK
+        if (background == null)
+            return;
+
+        if (backgroundTween != null)
+        {
+            backgroundTween.cancel();
+            backgroundTween = null;
+        }
+
+        backgroundTween = FlxTween.color(
+            background,
+            1.0,
+            background.color,
+            targetColor,
+            {
+                ease: FlxEase.sineInOut,
+                onComplete: function(tween:FlxTween)
+                {
+                    backgroundTween = null;
+                }
+            }
         );
     }
 
-    background.color = FlxColor.fromRGB(146, 113, 253);
-    background.scrollFactor.set(0, 0);
-
-    add(background);
-}
-
-private function smoothBackgroundColor(targetColor:Int):Void
-{
-    if (background == null)
-        return;
-
-    if (backgroundTween != null)
-    {
-        backgroundTween.cancel();
-        backgroundTween = null;
-    }
-
-    backgroundTween = FlxTween.color(
-        background,
-        0.8,
-        background.color,
-        targetColor,
-        {
-            ease: FlxEase.quadOut,
-            onComplete: function(tween:FlxTween)
-            {
-                backgroundTween = null;
-            }
-        }
-    );
-}
-
     private function loadWeeks():Void
-{
-    weeks = SaxeWeek.loadAll();
-    songs = [];
-
-    trace("Freeplay: " + weeks.length + " weeks found.");
-
-    for (weekIndex in 0...weeks.length)
     {
-        var week:SaxeWeek = weeks[weekIndex];
+        weeks = SaxeWeek.loadAll();
+        songs = [];
 
-        if (week == null)
-            continue;
+        trace("Freeplay: " + weeks.length + " weeks found.");
 
-        if (!week.freeplay)
-            continue;
-
-        if (week.songs == null)
-            continue;
-
-        trace("Freeplay: Loading week: " + week.weekName);
-
-        for (song in week.songs)
+        for (weekIndex in 0...weeks.length)
         {
-            if (song == null || song.name == null || song.name == "")
+            var week:SaxeWeek = weeks[weekIndex];
+
+            if (week == null)
                 continue;
 
-            var character:String = song.character;
+            if (!week.freeplay)
+                continue;
 
-            if (character == null || character == "")
-                character = "bf";
+            if (week.songs == null)
+                continue;
 
-            songs.push(new FreeplaySong(
-                song.name,
-                character,
-                weekIndex,
-                week.weekName,
-                song.color
-            ));
+            trace("Freeplay: Loading week: " + week.weekName);
 
-            trace("Freeplay: Song loaded: " + song.name);
+            for (song in week.songs)
+            {
+                if (song == null || song.name == null || song.name == "")
+                    continue;
+
+                var character:String = song.character;
+
+                if (character == null || character == "")
+                    character = "bf";
+
+                songs.push(new FreeplaySong(
+                    song.name,
+                    character,
+                    weekIndex,
+                    week.weekName,
+                    song.color
+                ));
+
+                trace("Freeplay: Song loaded: " + song.name);
+            }
         }
+
+        trace("Freeplay: Total songs loaded: " + songs.length);
     }
 
-    trace("Freeplay: Total songs loaded: " + songs.length);
-}
     private function createHeader():Void
     {
         titleText = new FlxText(
@@ -370,9 +374,9 @@ private function smoothBackgroundColor(targetColor:Int):Void
         if (curSelected >= songs.length)
             curSelected = 0;
 
-        var selectedSong = songs[curSelected];
+        var selectedSong:FreeplaySong = songs[curSelected];
 
-        smoothBackgroundColor(songs[curSelected].color);
+        smoothBackgroundColor(selectedSong.color);
 
         for (item in songGroup.members)
         {
@@ -395,7 +399,10 @@ private function smoothBackgroundColor(targetColor:Int):Void
             "\nCHARACTER: " + selectedSong.character;
 
         if (updateDifficulty)
+        {
+            curDifficulty = 0;
             loadDifficulties();
+        }
 
         updateDifficultyText();
     }
@@ -407,22 +414,24 @@ private function smoothBackgroundColor(targetColor:Int):Void
         if (curSelected < 0 || curSelected >= songs.length)
             return;
 
-        var weekIndex = songs[curSelected].week;
+        var weekIndex:Int = songs[curSelected].week;
 
         if (weekIndex < 0 || weekIndex >= weeks.length)
             return;
 
-        var week = weeks[weekIndex];
+        var week:SaxeWeek = weeks[weekIndex];
 
         if (week.difficulties == null || week.difficulties.length == 0)
             return;
 
-        var parsed:Array<String> = week.difficulties;
         var result:Array<String> = [];
 
-        for (difficulty in parsed)
+        for (difficulty in week.difficulties)
         {
-            var value = StringTools.trim(difficulty);
+            if (difficulty == null)
+                continue;
+
+            var value:String = StringTools.trim(difficulty);
 
             if (value.length > 0)
                 result.push(value);
@@ -430,6 +439,16 @@ private function smoothBackgroundColor(targetColor:Int):Void
 
         if (result.length > 0)
             difficulties = result;
+
+        var defaultDifficulty:String = week.defaultDifficulty;
+
+        if (defaultDifficulty != null)
+        {
+            var defaultIndex:Int = difficulties.indexOf(defaultDifficulty);
+
+            if (defaultIndex >= 0)
+                curDifficulty = defaultIndex;
+        }
 
         if (curDifficulty >= difficulties.length)
             curDifficulty = 0;
@@ -470,7 +489,7 @@ private function smoothBackgroundColor(targetColor:Int):Void
         if (songs.length == 0)
             return;
 
-        var song = songs[curSelected];
+        var song:FreeplaySong = songs[curSelected];
 
         trace("Song: " + song.songName);
         trace("Week: " + song.weekName);
@@ -502,16 +521,16 @@ private function smoothBackgroundColor(targetColor:Int):Void
             return;
         }
 
-        var up = FlxG.keys.justPressed.UP;
-        var down = FlxG.keys.justPressed.DOWN;
+        var up:Bool = FlxG.keys.justPressed.UP;
+        var down:Bool = FlxG.keys.justPressed.DOWN;
 
-        var left = FlxG.keys.justPressed.LEFT;
-        var right = FlxG.keys.justPressed.RIGHT;
+        var left:Bool = FlxG.keys.justPressed.LEFT;
+        var right:Bool = FlxG.keys.justPressed.RIGHT;
 
-        var accept = FlxG.keys.justPressed.ENTER;
-        var back = FlxG.keys.justPressed.ESCAPE;
+        var accept:Bool = FlxG.keys.justPressed.ENTER;
+        var back:Bool = FlxG.keys.justPressed.ESCAPE;
 
-        var toggle = FlxG.keys.justPressed.Y;
+        var toggle:Bool = FlxG.keys.justPressed.Y;
 
         #if mobile
         var padUp:Bool = mobilePad.buttonUp.pressed;
@@ -526,7 +545,6 @@ private function smoothBackgroundColor(targetColor:Int):Void
 
         accept = accept || padAccept;
         back = back || padBack;
-
         toggle = toggle || padToggle;
 
         lastUp = padUp;
@@ -556,6 +574,17 @@ private function smoothBackgroundColor(targetColor:Int):Void
 
         if (back)
             goBack();
+    }
+
+    override public function destroy():Void
+    {
+        if (backgroundTween != null)
+        {
+            backgroundTween.cancel();
+            backgroundTween = null;
+        }
+
+        super.destroy();
     }
 }
 
