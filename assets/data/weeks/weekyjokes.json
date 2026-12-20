@@ -1,0 +1,26 @@
+{
+    "id": "jokes",
+    "name": "jokes",
+    "storyName": "",
+    "weekBackground": "stage",
+    "difficulties": [
+        "Normal"
+    ],
+    "songs": [
+        {
+            "name": "-- joke songs --",
+            "character": "noth",
+            "color": "#000000"
+        },
+        {
+            "name": "oaisuhsansofiasfansfpoasifjkanfmaslfjasbwkfnawfawffajbw",
+            "character": "oldfucker",
+            "color": "#FFFFFF"
+        }
+    ],
+    "weekCharacters": [
+        "dad",
+        "bf",
+        "gf"
+    ]
+}
