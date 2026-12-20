@@ -205,8 +205,13 @@ var mobileColors:Array<FlxColor> = [
 
         createCameras();
 
-        if (SONG == null)
-            SONG = Song.loadFromJson(songNaming);
+        if (songNaming == null || songNaming.trim().length == 0)
+    throw "Saxe: Invalid song name!";
+
+SONG = Song.loadFromJson(songNaming);
+
+trace("[Saxe] Current song: " + SONG.song);
+trace("[Saxe] Requested song: " + songNaming);
 
         Conductor.mapBPMChanges(SONG);
         Conductor.changeBPM(SONG.bpm);
@@ -1657,24 +1662,25 @@ function updateCharactersBeat():Void
     if (music == null || music.length <= 0)
         return;
 
-    // Wait until the song finishes.
     if (music.playing && music.time < music.length - 100)
         return;
 
     endingSong = true;
 
     music.stop();
+    FlxG.sound.music = null;
 
     notes.clear();
     unspawnNotes = [];
-
     activeSustains = [];
-    chartNoteIndex = SONG.notes.length;
+
+    chartNoteIndex = 0;
     unspawnIndex = 0;
 
-    FlxG.switchState(() -> new states.FreeplayState());
+    FlxG.switchState(
+        () -> new states.FreeplayState()
+    );
 }
-
     override public function update(elapsed:Float):Void
 {
     if (
