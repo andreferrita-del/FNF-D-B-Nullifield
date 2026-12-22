@@ -1047,7 +1047,6 @@ public function updateCameraFollow(elapsed:Float):Void
     FlxG.camera = camGame;
   }
 
-    
 function generateSong():Void
 {
     chartNoteIndex = 0;
@@ -1055,9 +1054,11 @@ function generateSong():Void
 
     unspawnNotes = [];
     activeSustains = [];
-    
+
     if (SONG.notes == null)
         return;
+
+    calculateSpawnDistance();
 
     trace(
         "Saxe: Chart prepared with " +
@@ -1065,7 +1066,6 @@ function generateSong():Void
         " chart notes."
     );
 }
-
                     
 function spawnSustainNotes(limit:Float):Void
 {
@@ -1262,34 +1262,70 @@ function spawnNotes():Void
 }
 
 
-    function updateNotePositions():Void
+    
+function updateNotePositions():Void
+{
+    for (note in notes.members)
     {
-        for (note in notes.members)
+        if (note == null || !note.exists)
+            continue;
+
+        var receptor = getReceptor(
+            note.mustPress,
+            note.noteData
+        );
+
+        if (receptor == null)
+            continue;
+
+        var distance = (
+            note.strumTime - Conductor.songPosition
+        ) * scrollSpeed * songSpeed;
+
+        if (downScroll)
+            note.y = receptor.y + distance;
+        else
+            note.y = receptor.y - distance;
+
+        if (!note.mustPress)
         {
-            if (note == null || !note.exists)
-                continue;
-
-            var receptor = getReceptor(
-                note.mustPress,
-                note.noteData
-            );
-
-            if (receptor == null)
-                continue;
-
-            var distance = (
-                note.strumTime - Conductor.songPosition
-            ) * scrollSpeed * songSpeed;
-
             if (downScroll)
-                note.y = receptor.y + distance;
+                note.y = Math.max(note.y, receptor.y);
             else
-                note.y = receptor.y - distance;
-
-            note.x = receptor.x +
-                (receptor.width - note.width) / 2;
+                note.y = Math.min(note.y, receptor.y);
         }
+
+        note.x = receptor.x +
+            (receptor.width - note.width) / 2;
     }
+}
+
+        
+function calculateSpawnDistance():Void
+{
+    if (SONG == null || SONG.notes == null)
+        return;
+
+    var totalNotes:Int = SONG.notes.length;
+
+    if (totalNotes <= 500)
+        spawnTime = 2000;
+    else if (totalNotes <= 1500)
+        spawnTime = 1600;
+    else if (totalNotes <= 3000)
+        spawnTime = 1200;
+    else if (totalNotes <= 6000)
+        spawnTime = 850;
+    else
+        spawnTime = 600;
+
+    trace(
+        "[Saxe] Notes: " + totalNotes +
+        " | Spawn Distance: " + spawnTime + "ms"
+    );
+}
+
+
 
     function updateBPM():Void
     {
