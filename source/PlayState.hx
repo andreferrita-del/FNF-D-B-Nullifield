@@ -1209,9 +1209,8 @@ function generateSong():Void
     calculateSpawnDistance();
 
     trace(
-        "Saxe: Chart prepared with " +
-        SONG.notes.length +
-        " chart notes."
+        "[Saxe] Chart Streaming initialized: " +
+        SONG.notes.length + " notes."
     );
 }
                     
@@ -1231,13 +1230,13 @@ function spawnSustainNotes(limit:Float):Void
             && sustainData.nextTime < limit
         )
         {
-            var sustain = new Note(
-                sustainData.nextTime,
-                sustainData.lane,
-                sustainData.previous,
-                true,
-                sustainData.mustPress
-            );
+            var sustain = obtainNote(
+    sustainData.nextTime,
+    sustainData.lane,
+    sustainData.previous,
+    true,
+    sustainData.mustPress
+);
 
             sustain.noteType = sustainData.noteType;
             sustain.parent = sustainData.head;
@@ -1346,13 +1345,16 @@ createMobileArrows();
     }
 
     
+
 function spawnNotes():Void
 {
     if (SONG == null || SONG.notes == null)
         return;
 
-    var limit = Conductor.songPosition + spawnTime;
-    var total = SONG.notes.length;
+    var limit:Float =
+        Conductor.songPosition + spawnTime;
+
+    var total:Int = SONG.notes.length;
 
     while (chartNoteIndex < total)
     {
@@ -1363,7 +1365,7 @@ function spawnNotes():Void
 
         chartNoteIndex++;
 
-        var head = new Note(
+        var head = obtainNote(
             chartNote.time,
             chartNote.lane,
             null,
@@ -1371,7 +1373,9 @@ function spawnNotes():Void
             chartNote.mustPress
         );
 
-        head.noteType = chartNote.type;
+        if (chartNote.type != null && chartNote.type.length > 0)
+            head.setNoteType(chartNote.type);
+        
         head.sustainLength = chartNote.sustain;
 
         var receptor = getReceptor(
@@ -1385,13 +1389,11 @@ function spawnNotes():Void
                 (receptor.width - head.width) / 2;
         }
 
-        head.cameras = [camHUD];
-
         notes.add(head);
 
         if (
-            chartNote.sustain > 0
-            && Conductor.stepCrochet > 0
+            chartNote.sustain > 0 &&
+            Conductor.stepCrochet > 0
         )
         {
             activeSustains.push({
@@ -1407,6 +1409,7 @@ function spawnNotes():Void
     }
 
     spawnSustainNotes(limit);
+    flushPendingNotePool();
 }
 
 
@@ -1808,10 +1811,28 @@ function updateCharactersBeat():Void
         removeNote(note);
     }
 
-    function removeNote(note:Note):Void
+    
+function removeNote(note:Note):Void
+{
+    if (note == null)
+        return;
+
+    notes.remove(note, true);
+
+    note.visible = false;
+    note.active = false;
+    
+    if (isNoteReferenced(note))
     {
-        notes.remove(note, true);
+        if (!pendingNotePool.contains(note))
+            pendingNotePool.push(note);
+
+        return;
     }
+
+    recycleNote(note);
+}
+
 
     function updateHUD():Void
 {
@@ -2032,6 +2053,22 @@ if (countdownSprite != null)
     eventLoader.destroy();
     eventLoader = null;
 }
+
+    for (note in notePool)
+{
+    if (note != null)
+        note.destroy();
+}
+
+for (note in pendingNotePool)
+{
+    if (note != null)
+        note.destroy();
+}
+
+notePool = [];
+pendingNotePool = [];
+activeSustains = [];
 
     super.destroy();
    }
