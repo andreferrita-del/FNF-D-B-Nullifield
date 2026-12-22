@@ -71,6 +71,7 @@ class Note extends FlxSprite
     public var distance:Float = 2000;
 
     public var texture:String = "NOTE_assets";
+    private var loadedTexture:String = "";
 
     public var colors:Array<Int> = [
         0xFFC24B99,
@@ -158,7 +159,7 @@ class Note extends FlxSprite
         ][noteData];
     }
 
-    public function reloadNote():Void
+    public public function reloadNote():Void
     {
         var atlas = getCachedAtlas(texture);
 
@@ -171,20 +172,26 @@ class Note extends FlxSprite
         {
             makeGraphic(112, 112, colors[noteData]);
 
-            animation.add("static", [0]);
-            animation.add(getDirection() + "Scroll", [0]);
-            animation.add(getDirection() + "hold", [0]);
-            animation.add(getDirection() + "holdend", [0]);
+            var directions = ["purple", "blue", "green", "red"];
+
+            for (direction in directions)
+            {
+                animation.add(direction + "Scroll", [0]);
+                animation.add(direction + "hold", [0]);
+                animation.add(direction + "holdend", [0]);
+            }
         }
 
         setGraphicSize(Std.int(width * 0.7));
         updateHitbox();
 
+        baseScaleX = scale.x;
+        baseScaleY = scale.y;
+
         if (isSustainNote)
             scale.y = 1;
 
-        baseScaleX = scale.x;
-        baseScaleY = scale.y;
+        loadedTexture = texture;
     }
 
     public function resetForReuse(
@@ -196,6 +203,9 @@ class Note extends FlxSprite
     ):Void
     {
         revive();
+
+        if (loadedTexture != texture)
+            reloadNote();
 
         strumTime = time;
         noteData = (lane < 0 || lane > 3) ? 0 : lane;
@@ -262,7 +272,10 @@ class Note extends FlxSprite
         flipX = false;
         flipY = false;
 
-        scale.set(baseScaleX, baseScaleY);
+        scale.set(
+            baseScaleX,
+            sustain ? 1 : baseScaleY
+        );
         updateHitbox();
 
         x = 0;
@@ -347,7 +360,10 @@ class Note extends FlxSprite
 
     function loadAnimations():Void
     {
-        loadAnimationsFor(this, getDirection());
+        var directions = ["purple", "blue", "green", "red"];
+
+        for (direction in directions)
+            loadAnimationsFor(this, direction);
     }
 
     public function setMultSpeed(value:Float):Void

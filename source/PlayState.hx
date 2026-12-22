@@ -50,6 +50,10 @@ public var adaptiveSpawnEnabled:Bool = true;
 public var minimumSpawnTime:Float = 300;
 public var maximumSpawnTime:Float = 2000;
 
+private var spawnRecalcElapsed:Float = 0;
+public var spawnRecalcInterval:Float = 0.1;
+public var spawnDensityWindow:Float = 3000;
+
 // Note pooling
 private var notePool:Array<Note> = [];
 private var pendingNotePool:Array<Note> = [];
@@ -322,34 +326,55 @@ startCountdown();
 
     
 function calculateSpawnDistance():Void
-{
-    if (!adaptiveSpawnEnabled || SONG == null || SONG.notes == null)
     {
-        spawnTime = maximumSpawnTime;
-        return;
+        if (!adaptiveSpawnEnabled || SONG == null || SONG.notes == null)
+        {
+            spawnTime = maximumSpawnTime;
+            return;
+        }
+
+        var total = SONG.notes.length;
+
+        if (chartNoteIndex >= total)
+        {
+            spawnTime = maximumSpawnTime;
+            return;
+        }
+
+        var now = Conductor.songPosition;
+        var windowEnd = now + spawnDensityWindow;
+        var upcomingNotes:Int = 0;
+
+        var i = chartNoteIndex;
+
+        while (i < total)
+        {
+            var chartNote = SONG.notes[i];
+
+            if (chartNote.time > windowEnd)
+                break;
+
+            if (chartNote.time >= now)
+                upcomingNotes++;
+
+            i++;
+        }
+
+        var windowSeconds = spawnDensityWindow / 1000;
+
+        if (windowSeconds <= 0)
+            windowSeconds = 3;
+
+        var density:Float = upcomingNotes / windowSeconds;
+
+        var calculated:Float =
+            maximumSpawnTime / (1 + density * 0.35);
+
+        spawnTime = Math.max(
+            minimumSpawnTime,
+            Math.min(maximumSpawnTime, calculated)
+        );
     }
-
-    var totalNotes:Int = SONG.notes.length;
-
-    if (totalNotes <= 0)
-    {
-        spawnTime = maximumSpawnTime;
-        return;
-    }
-
-    var calculated:Float = 2000000.0 / totalNotes;
-
-    spawnTime = Math.max(
-        minimumSpawnTime,
-        Math.min(maximumSpawnTime, calculated)
-    );
-
-    trace(
-        "[Saxe] Adaptive Spawn: " +
-        totalNotes + " notes | " +
-        spawnTime + " ms"
-    );
-}
 
 
     
@@ -1206,6 +1231,13 @@ function generateSong():Void
     if (SONG.notes == null)
         return;
 
+    SONG.notes.sort(function(a:SaxeNote, b:SaxeNote):Int
+    {
+        if (a.time < b.time) return -1;
+        if (a.time > b.time) return 1;
+        return 0;
+    });
+
     calculateSpawnDistance();
 
     trace(
@@ -1238,7 +1270,12 @@ function spawnSustainNotes(limit:Float):Void
     sustainData.mustPress
 );
 
-            sustain.noteType = sustainData.noteType;
+            if (sustainData.noteType != null &&
+                sustainData.noteType.length > 0)
+            {
+                sustain.setNoteType(sustainData.noteType);
+            }
+
             sustain.parent = sustainData.head;
 
             var receptor = getReceptor(
@@ -1934,6 +1971,17 @@ function removeNote(note:Note):Void
 
     if (endingSong)
         return;
+
+    if (adaptiveSpawnEnabled)
+    {
+        spawnRecalcElapsed += elapsed;
+
+        if (spawnRecalcElapsed >= spawnRecalcInterval)
+        {
+            spawnRecalcElapsed = 0;
+            calculateSpawnDistance();
+        }
+    }
 
     spawnNotes();
     updateNotePositions();
