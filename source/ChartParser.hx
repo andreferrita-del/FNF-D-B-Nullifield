@@ -498,7 +498,7 @@ class ChartParser
         var gfVersion:String = "gf";
         var stage:String = "stage";
 
-        var notes:Array<SaxeNote> = [];
+        var notes:Array<SaxeNoteStore> = [];
         var bpmChanges:Array<SaxeBPMChange> = [];
         var events:Array<Dynamic> = [];
 
