@@ -10,7 +10,6 @@ class Note extends FlxSprite
 {
     public static var swagWidth:Float = 160 * 0.7;
 
-    // Shared atlas cache.
     static var atlasCache:Map<String, FlxAtlasFrames> = new Map();
 
     public var strumTime:Float = 0;
@@ -111,6 +110,11 @@ class Note extends FlxSprite
 
         reloadNote();
 
+        initializeNote();
+    }
+
+    private function initializeNote():Void
+    {
         if (isSustainNote)
         {
             alpha = 0.6;
@@ -127,7 +131,9 @@ class Note extends FlxSprite
                 {
                     prevNote.animation.play(getDirection() + "hold");
 
-                    prevNote.scale.y *= Conductor.stepCrochet / 100 * 1.05;
+                    prevNote.scale.y *=
+                        Conductor.stepCrochet / 100 * 1.05;
+
                     prevNote.updateHitbox();
                 }
             }
@@ -181,80 +187,95 @@ class Note extends FlxSprite
         baseScaleY = scale.y;
     }
 
-    
-public function resetForReuse(
-    time:Float,
-    lane:Int,
-    previous:Note,
-    sustain:Bool,
-    player:Bool
-):Void
-{
-    revive();
-
-    strumTime = time;
-    noteData = lane < 0 || lane > 3 ? 0 : lane;
-    mustPress = player;
-    isSustainNote = sustain;
-
-    if (previous == null)
-        previous = this;
-
-    prevNote = previous;
-    nextNote = null;
-    parent = null;
-    tail = [];
-
-    canBeHit = false;
-    tooLate = false;
-    wasGoodHit = false;
-    ignoreNote = false;
-    hitByOpponent = false;
-    spawned = true;
-
-    sustainLength = 0;
-    noteType = "normal";
-    animSuffix = "";
-
-    earlyHitMult = sustain ? 0.5 : 1;
-    lateHitMult = 1;
-
-    hitHealth = 0.023;
-    missHealth = 0.0475;
-
-    noAnimation = false;
-    noMissAnimation = false;
-    hitCausesMiss = false;
-
-    multAlpha = sustain ? 0.6 : 1;
-    multSpeed = 1;
-
-    noteSplashDisabled = false;
-    hitsoundDisabled = sustain;
-
-    copyX = true;
-    copyY = true;
-    copyAngle = true;
-    copyAlpha = true;
-
-    rating = "unknown";
-    ratingMod = 0;
-
-    alpha = sustain ? 0.6 : 1;
-    visible = true;
-    active = true;
-
-    scale.set(baseScaleX, baseScaleY);
-    updateHitbox();
-
-    x = 0;
-    y = -2000;
-
-    if (sustain)
+    public function resetForReuse(
+        time:Float,
+        lane:Int,
+        previous:Note,
+        sustain:Bool,
+        player:Bool
+    ):Void
     {
-        animation.play(getDirection() + "holdend");
+        revive();
 
-        if (previous != this)
+        strumTime = time;
+        noteData = (lane < 0 || lane > 3) ? 0 : lane;
+
+        mustPress = player;
+        isSustainNote = sustain;
+
+        if (previous == null)
+            previous = this;
+
+        prevNote = previous;
+        nextNote = null;
+        parent = null;
+        tail = [];
+
+        canBeHit = false;
+        tooLate = false;
+        wasGoodHit = false;
+        ignoreNote = false;
+        hitByOpponent = false;
+        spawned = true;
+
+        sustainLength = 0;
+
+        noteType = "normal";
+        animSuffix = "";
+
+        earlyHitMult = sustain ? 0.5 : 1;
+        lateHitMult = 1;
+
+        hitHealth = 0.023;
+        missHealth = 0.0475;
+
+        noAnimation = false;
+        noMissAnimation = false;
+        hitCausesMiss = false;
+
+        gfNote = false;
+        blockHit = false;
+
+        multAlpha = sustain ? 0.6 : 1;
+        multSpeed = 1;
+
+        noteSplashDisabled = false;
+        hitsoundDisabled = sustain;
+
+        copyX = true;
+        copyY = true;
+        copyAngle = true;
+        copyAlpha = true;
+
+        rating = "unknown";
+        ratingMod = 0;
+
+        offsetX = 0;
+        offsetY = 0;
+
+        alpha = sustain ? 0.6 : 1;
+
+        visible = true;
+        active = true;
+
+        angle = 0;
+        flipX = false;
+        flipY = false;
+
+        scale.set(baseScaleX, baseScaleY);
+        updateHitbox();
+
+        x = 0;
+        y = -2000;
+
+        animation.play(
+            sustain
+                ? getDirection() + "holdend"
+                : getDirection() + "Scroll",
+            true
+        );
+
+        if (sustain && previous != this)
         {
             previous.nextNote = this;
 
@@ -264,24 +285,21 @@ public function resetForReuse(
                     getDirection() + "hold"
                 );
 
-                previous.scale.y *=
-                    Conductor.stepCrochet / 100 * 1.05;
+                previous.scale.y =
+                    previous.baseScaleY *
+                    (Conductor.stepCrochet / 100 * 1.05);
 
                 previous.updateHitbox();
             }
         }
+
+        x += offsetX;
+        y += offsetY;
     }
-    else
-    {
-        animation.play(getDirection() + "Scroll");
-    }
 
-    x += offsetX;
-    y += offsetY;
-}
-
-
-    static function getCachedAtlas(textureName:String):FlxAtlasFrames
+    static function getCachedAtlas(
+        textureName:String
+    ):FlxAtlasFrames
     {
         if (atlasCache.exists(textureName))
             return atlasCache.get(textureName);
@@ -352,6 +370,13 @@ public function resetForReuse(
     {
         noteType = value;
 
+        ignoreNote = false;
+        hitCausesMiss = false;
+        noAnimation = false;
+        noMissAnimation = false;
+        gfNote = false;
+        animSuffix = "";
+
         switch (value)
         {
             case "Hurt Note":
@@ -403,7 +428,7 @@ public function resetForReuse(
             )
             {
                 if (
-                    (isSustainNote && prevNote.wasGoodHit)
+                    (isSustainNote && prevNote != null && prevNote.wasGoodHit)
                     || strumTime <= Conductor.songPosition
                 )
                 {
