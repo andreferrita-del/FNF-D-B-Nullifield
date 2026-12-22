@@ -78,7 +78,7 @@ public var maxNotePool:Int = 512;
     public var unspawnNotes:Array<Note> = [];
 
     public var songSpeed:Float = 1;
-    public var spawnTime:Float = 2000;
+    
 
     // Countdown system (not inclused broooo)
 /*public var countdownTimer:FlxTimer;
@@ -1452,29 +1452,7 @@ function updateNotePositions():Void
 }
 
         
-function calculateSpawnDistance():Void
-{
-    if (SONG == null || SONG.notes == null)
-        return;
 
-    var totalNotes:Int = SONG.notes.length;
-
-    if (totalNotes <= 500)
-        spawnTime = 2000;
-    else if (totalNotes <= 1500)
-        spawnTime = 1600;
-    else if (totalNotes <= 3000)
-        spawnTime = 1200;
-    else if (totalNotes <= 6000)
-        spawnTime = 850;
-    else
-        spawnTime = 600;
-
-    trace(
-        "[Saxe] Notes: " + totalNotes +
-        " | Spawn Distance: " + spawnTime + "ms"
-    );
-}
 
 
 
