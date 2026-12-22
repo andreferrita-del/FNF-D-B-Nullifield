@@ -325,58 +325,101 @@ startCountdown();
 }
 
     
+
 function calculateSpawnDistance():Void
+{
+    if (SONG == null || SONG.notes == null)
     {
-        if (!adaptiveSpawnEnabled || SONG == null || SONG.notes == null)
-        {
-            spawnTime = maximumSpawnTime;
-            return;
-        }
-
-        var total = SONG.notes.length;
-
-        if (chartNoteIndex >= total)
-        {
-            spawnTime = maximumSpawnTime;
-            return;
-        }
-
-        var now = Conductor.songPosition;
-        var windowEnd = now + spawnDensityWindow;
-        var upcomingNotes:Int = 0;
-
-        var i = chartNoteIndex;
-
-        while (i < total)
-        {
-            var chartNote = SONG.notes[i];
-
-            if (chartNote.time > windowEnd)
-                break;
-
-            if (chartNote.time >= now)
-                upcomingNotes++;
-
-            i++;
-        }
-
-        var windowSeconds = spawnDensityWindow / 1000;
-
-        if (windowSeconds <= 0)
-            windowSeconds = 3;
-
-        var density:Float = upcomingNotes / windowSeconds;
-
-        var calculated:Float =
-            maximumSpawnTime / (1 + density * 0.35);
-
-        spawnTime = Math.max(
-            minimumSpawnTime,
-            Math.min(maximumSpawnTime, calculated)
-        );
+        spawnTime = maximumSpawnTime;
+        return;
     }
 
+    if (!adaptiveSpawnEnabled)
+    {
+        spawnTime = maximumSpawnTime;
+        return;
+    }
 
+    var total:Int = SONG.notes.length;
+
+    if (chartNoteIndex >= total)
+    {
+        spawnTime = maximumSpawnTime;
+        return;
+    }
+
+    var now:Float = Conductor.songPosition;
+    var window:Float = Math.max(500, spawnDensityWindow);
+    var windowEnd:Float = now + window;
+
+    var upcomingLoad:Float = 0;
+    var i:Int = chartNoteIndex;
+
+    // Analyze upcoming chart density.
+    while (i < total)
+    {
+        var chartNote:SaxeNote = SONG.notes[i];
+
+        if (chartNote.time > windowEnd)
+            break;
+
+        if (chartNote.time >= now)
+        {
+            upcomingLoad += 1;
+
+            // Sustains also contribute to processing workload.
+            if (
+                chartNote.sustain > 0 &&
+                Conductor.stepCrochet > 0
+            )
+            {
+                var sustainCount:Int = Std.int(
+                    Math.ceil(
+                        chartNote.sustain / Conductor.stepCrochet
+                    )
+                );
+
+                sustainCount = Std.int(
+                    Math.min(16, sustainCount)
+                );
+
+                upcomingLoad += sustainCount * 0.25;
+            }
+        }
+
+        i++;
+    }
+
+    var seconds:Float = window / 1000;
+    var density:Float = upcomingLoad / seconds;
+
+    var speed:Float = songSpeed;
+
+    if (speed <= 0)
+        speed = 1;
+
+    // Higher density and scroll speed reduce the spawn window.
+    var target:Float =
+        maximumSpawnTime /
+        (1 + density * 0.10) /
+        Math.sqrt(speed);
+
+    target = Math.max(
+        minimumSpawnTime,
+        Math.min(maximumSpawnTime, target)
+    );
+
+    // Decrease immediately when necessary.
+    // Increase gradually to prevent sudden fluctuations.
+    if (target < spawnTime)
+    {
+        spawnTime = target;
+    }
+    else
+    {
+        spawnTime += (target - spawnTime) * 0.20;
+    }
+}
     
 function obtainNote(
     time:Float,
