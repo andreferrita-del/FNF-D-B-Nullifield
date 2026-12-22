@@ -51,7 +51,7 @@ class PlayState extends FlxState
     var noteType:String;
 }> = [];
 
-    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1024;
+    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1064;
     static inline var MIN_SPAWN_LOOKAHEAD:Float = 50;
 
     public static var STRUM_X:Float = 42;
@@ -946,7 +946,7 @@ function createCharacters():Void
 
     var limitingIndex = chartNoteIndex + availableSlots;
     if (limitingIndex < total)
-        limit = Math.min(limit, SONG.notes.timeAt(limitingIndex));
+        limit = Math.min(limit, SONG.notes[limitingIndex].time);
 
     return Math.max(limit, minimumLimit);
 }
@@ -1261,17 +1261,18 @@ function spawnNotes():Void
     while (chartNoteIndex < total)
     {
         var noteIndex = chartNoteIndex;
-        var noteTime = SONG.notes.timeAt(noteIndex);
+var chartNote = SONG.notes[noteIndex];
+var noteTime = chartNote.time;
 
-        if (noteTime >= limit)
-            break;
+if (noteTime >= limit)
+    break;
 
-        chartNoteIndex++;
+chartNoteIndex++;
 
-        var noteLane = SONG.notes.laneAt(noteIndex);
-        var mustPress = SONG.notes.mustPressAt(noteIndex);
-        var sustainLength = SONG.notes.sustainAt(noteIndex);
-        var noteType = SONG.notes.typeAt(noteIndex);
+var noteLane = chartNote.lane;
+var mustPress = chartNote.mustPress;
+var sustainLength = chartNote.sustain;
+var noteType = chartNote.type;
 
         var head = new Note(
             noteTime,
