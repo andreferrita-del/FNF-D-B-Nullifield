@@ -51,7 +51,7 @@ class PlayState extends FlxState
     var noteType:String;
 }> = [];
 
-    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1064;
+    static inline var MAX_ACTIVE_NOTES_BEFORE_SPAWN_THROTTLE:Int = 1024;
     static inline var MIN_SPAWN_LOOKAHEAD:Float = 50;
 
     public static var STRUM_X:Float = 42;
@@ -1541,7 +1541,6 @@ var noteType = chartNote.type;
         if (note.hitCausesMiss)
         {
             noteMiss(note);
-            removeNote(note);
             return;
         }
 
