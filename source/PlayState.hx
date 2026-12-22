@@ -41,6 +41,21 @@ class PlayState extends FlxState
     private var chartNoteIndex:Int = 0;
 
     public var eventLoader:EventLoader;
+
+    
+public var spawnTime:Float = 2000;
+
+// Adaptive spawning
+public var adaptiveSpawnEnabled:Bool = true;
+public var minimumSpawnTime:Float = 300;
+public var maximumSpawnTime:Float = 2000;
+
+// Note pooling
+private var notePool:Array<Note> = [];
+private var pendingNotePool:Array<Note> = [];
+
+public var maxNotePool:Int = 512;
+
     
     private var activeSustains:Array<{
     var head:Note;
@@ -304,6 +319,139 @@ startCountdown();
         goodNoteHit(note);
     }
 }
+
+    
+function calculateSpawnDistance():Void
+{
+    if (!adaptiveSpawnEnabled || SONG == null || SONG.notes == null)
+    {
+        spawnTime = maximumSpawnTime;
+        return;
+    }
+
+    var totalNotes:Int = SONG.notes.length;
+
+    if (totalNotes <= 0)
+    {
+        spawnTime = maximumSpawnTime;
+        return;
+    }
+
+    var calculated:Float = 2000000.0 / totalNotes;
+
+    spawnTime = Math.max(
+        minimumSpawnTime,
+        Math.min(maximumSpawnTime, calculated)
+    );
+
+    trace(
+        "[Saxe] Adaptive Spawn: " +
+        totalNotes + " notes | " +
+        spawnTime + " ms"
+    );
+}
+
+
+    
+function obtainNote(
+    time:Float,
+    lane:Int,
+    previous:Note,
+    sustain:Bool,
+    mustPress:Bool
+):Note
+{
+    var note:Note;
+
+    if (notePool.length > 0)
+    {
+        note = notePool.pop();
+
+        note.resetForReuse(
+            time,
+            lane,
+            previous,
+            sustain,
+            mustPress
+        );
+    }
+    else
+    {
+        note = new Note(
+            time,
+            lane,
+            previous,
+            sustain,
+            mustPress
+        );
+    }
+
+    note.cameras = [camHUD];
+
+    return note;
+}
+
+function isNoteReferenced(note:Note):Bool
+{
+    for (data in activeSustains)
+    {
+        if (data.head == note || data.previous == note)
+            return true;
+    }
+
+    return false;
+}
+
+function recycleNote(note:Note):Void
+{
+    if (note == null)
+        return;
+
+    if (note.parent != null)
+        note.parent.tail.remove(note);
+
+    if (
+        note.prevNote != null &&
+        note.prevNote != note &&
+        note.prevNote.nextNote == note
+    )
+    {
+        note.prevNote.nextNote = null;
+    }
+
+    note.kill();
+    note.visible = false;
+    note.active = false;
+
+    note.prevNote = null;
+    note.nextNote = null;
+    note.parent = null;
+    note.tail = [];
+
+    if (notePool.length < maxNotePool)
+        notePool.push(note);
+    else
+        note.destroy();
+}
+
+function flushPendingNotePool():Void
+{
+    var i = pendingNotePool.length - 1;
+
+    while (i >= 0)
+    {
+        var note = pendingNotePool[i];
+
+        if (!isNoteReferenced(note))
+        {
+            pendingNotePool.splice(i, 1);
+            recycleNote(note);
+        }
+
+        i--;
+    }
+}
+
 
     function startCountdown():Void
 {
