@@ -159,7 +159,7 @@ class Note extends FlxSprite
         ][noteData];
     }
 
-    public public function reloadNote():Void
+    public function reloadNote():Void
     {
         var atlas = getCachedAtlas(texture);
 
