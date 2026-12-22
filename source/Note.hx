@@ -66,6 +66,9 @@ class Note extends FlxSprite
     public var gfNote:Bool = false;
     public var blockHit:Bool = false;
 
+    private var baseScaleX:Float = 1;
+    private var baseScaleY:Float = 1;
+
     public var distance:Float = 2000;
 
     public var texture:String = "NOTE_assets";
@@ -173,7 +176,110 @@ class Note extends FlxSprite
 
         if (isSustainNote)
             scale.y = 1;
+
+        baseScaleX = scale.x;
+        baseScaleY = scale.y;
     }
+
+    
+public function resetForReuse(
+    time:Float,
+    lane:Int,
+    previous:Note,
+    sustain:Bool,
+    player:Bool
+):Void
+{
+    revive();
+
+    strumTime = time;
+    noteData = lane < 0 || lane > 3 ? 0 : lane;
+    mustPress = player;
+    isSustainNote = sustain;
+
+    if (previous == null)
+        previous = this;
+
+    prevNote = previous;
+    nextNote = null;
+    parent = null;
+    tail = [];
+
+    canBeHit = false;
+    tooLate = false;
+    wasGoodHit = false;
+    ignoreNote = false;
+    hitByOpponent = false;
+    spawned = true;
+
+    sustainLength = 0;
+    noteType = "normal";
+    animSuffix = "";
+
+    earlyHitMult = sustain ? 0.5 : 1;
+    lateHitMult = 1;
+
+    hitHealth = 0.023;
+    missHealth = 0.0475;
+
+    noAnimation = false;
+    noMissAnimation = false;
+    hitCausesMiss = false;
+
+    multAlpha = sustain ? 0.6 : 1;
+    multSpeed = 1;
+
+    noteSplashDisabled = false;
+    hitsoundDisabled = sustain;
+
+    copyX = true;
+    copyY = true;
+    copyAngle = true;
+    copyAlpha = true;
+
+    rating = "unknown";
+    ratingMod = 0;
+
+    alpha = sustain ? 0.6 : 1;
+    visible = true;
+    active = true;
+
+    scale.set(baseScaleX, baseScaleY);
+    updateHitbox();
+
+    x = 0;
+    y = -2000;
+
+    if (sustain)
+    {
+        animation.play(getDirection() + "holdend");
+
+        if (previous != this)
+        {
+            previous.nextNote = this;
+
+            if (previous.isSustainNote)
+            {
+                previous.animation.play(
+                    getDirection() + "hold"
+                );
+
+                previous.scale.y *=
+                    Conductor.stepCrochet / 100 * 1.05;
+
+                previous.updateHitbox();
+            }
+        }
+    }
+    else
+    {
+        animation.play(getDirection() + "Scroll");
+    }
+
+    x += offsetX;
+    y += offsetY;
+}
+
 
     static function getCachedAtlas(textureName:String):FlxAtlasFrames
     {
